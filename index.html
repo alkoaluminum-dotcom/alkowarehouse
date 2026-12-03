@@ -396,10 +396,14 @@ const activeAdmins=()=>S.users.live().filter(u=>u.role==="admin"&&u.active!==fal
 async function hpin(p){p="wc|"+p;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=7;for(const c of p)h=(h*31+c.charCodeAt(0))|0;return"s"+h}}
 let usersReady=S.users.live().length>0;
 
+const SETUP_OK=()=>location.hash==="#setup";
+addEventListener("hashchange",()=>{if(!me)showLogin()});
 function showLogin(){$("login").classList.remove("hide");$("app").classList.add("hide");
  const any=S.users.live().length>0;
- $("lgLoad").classList.toggle("hide",usersReady);
- $("lgSetup").classList.toggle("hide",!usersReady||any);
+ const blocked=usersReady&&!any&&!SETUP_OK();
+ $("lgLoad").classList.toggle("hide",usersReady&&!blocked);
+ if(blocked)$("lgLoad").textContent=lang==="en"?"No users found yet. Wait for sync or ask the administrator.":"هێشتا چ بکارهێنەر نەهاتینە دیتن. ڕاوەستە یان ب admin ڤە بێژە.";
+ $("lgSetup").classList.toggle("hide",!usersReady||any||blocked);
  $("lgForm").classList.toggle("hide",!usersReady||!any);
  const v=$("lgUser").value;
  $("lgUser").innerHTML=S.users.live().filter(u=>u.active!==false).sort((a,b)=>a.name.localeCompare(b.name)).map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join("");
