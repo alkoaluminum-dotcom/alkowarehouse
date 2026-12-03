@@ -879,9 +879,9 @@ let db=null,syncing=false,remote=false;
 function dirtyN(){return Object.values(S).reduce((s,x)=>s+x.a.filter(r=>r.dirty).length,0)}
 function updStatus(){const e=$("st"),n=dirtyN();let s,c="";
  if(!db)s=t("stLocal");else if(!navigator.onLine||!remote){s=t("stOff",n);c="off"}else if(n)s=t("stSync",n);else{s=t("stOk");c="on"}
- e.textContent=s;e.className="st "+c}
+ e.textContent=s+(c==="off"&&window.__sbErr?" ["+window.__sbErr+"]":"");e.className="st "+c}
 async function push(){if(!db||syncing||!navigator.onLine){updStatus();return}syncing=true;
- try{for(const s of Object.values(S)){if(!s.col)continue;for(const r of s.a.filter(x=>x.dirty)){const{dirty,...d}=r;await s.col.doc(r.id).set(d);const c=s.a.find(x=>x.id===r.id&&x.upd===r.upd);if(c)delete c.dirty}s.save()}}catch(e){}
+ try{for(const s of Object.values(S)){if(!s.col)continue;for(const r of s.a.filter(x=>x.dirty)){const{dirty,...d}=r;await s.col.doc(r.id).set(d);const c=s.a.find(x=>x.id===r.id&&x.upd===r.upd);if(c)delete c.dirty}s.save()}}catch(e){window.__sbErr=(e&&(e.message||e.details))||String(e)}
  syncing=false;updStatus()}
 function merge(s,snap){let ch=0;snap.docs.forEach(d=>{const r=d.data();if(!r)return;r.id=d.id;const i=s.a.findIndex(x=>x.id===r.id);
   if(i<0){s.a.push(r);ch=1}else if((r.upd||0)>(s.a[i].upd||0)&&!s.a[i].dirty){s.a[i]=r;ch=1}});
@@ -892,7 +892,7 @@ function merge(s,snap){let ch=0;snap.docs.forEach(d=>{const r=d.data();if(!r)ret
 (async()=>{db=makeDb();
  if(!db){usersReady=true;afterUsers();updStatus();return}
  for(const s of Object.values(S)){s.col=db.collection(s.n);let first=true;
-  s.col.onSnapshot(snap=>{remote=true;merge(s,snap);if(s===S.users&&first&&!usersReady){usersReady=true;afterUsers()}first=false;updStatus()},()=>{remote=false;updStatus()})}
+  s.col.onSnapshot(snap=>{remote=true;window.__sbErr="";merge(s,snap);if(s===S.users&&first&&!usersReady){usersReady=true;afterUsers()}first=false;updStatus()},e=>{window.__sbErr=(e&&(e.message||e.details))||String(e);remote=false;updStatus()})}
  setTimeout(()=>{if(!usersReady){usersReady=true;afterUsers()}},8000);updStatus();push()})();
 addEventListener("online",()=>{updStatus();push()});addEventListener("offline",updStatus);setInterval(push,20000);
 
