@@ -18,7 +18,7 @@ h1{font-size:20px;margin:4px 0;display:flex;align-items:center;gap:10px}h2{font-
 .halls button.on,.tabs button.on{border-color:var(--ac);background:var(--ac);color:var(--act)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tabs button{flex:1;min-width:90px}
 label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:16px inherit;font-family:inherit}
+input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;font-family:inherit}
 input::placeholder{color:var(--mu);opacity:.8}
 input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -67,7 +67,7 @@ tr.tot td{font-weight:700;background:var(--hl)}
 .mrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
 .mhead{font-size:12px;font-weight:600;color:var(--mu);padding:0 0 4px}
 .mph{display:flex;gap:6px;align-items:center}.mph img{width:42px;height:42px;object-fit:cover;border-radius:6px}
-.mrow.dep{grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto auto}
+.mrow.dep{grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto auto}
 @media (max-width:640px){.mrow.dep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mrow.dep .mph,.mrow.dep .mx{justify-self:start}
 .mhead{display:none}.mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.mrow .combo{grid-column:1/-1}}
 .calc{display:inline-block;font-size:13px;background:var(--hl);border-radius:6px;padding:2px 6px;margin:2px 0;font-variant-numeric:tabular-nums}
@@ -137,7 +137,7 @@ hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
 <div id="app" class="hide">
 <div class="bar"><h1><span class="logo" data-ico="box"></span><span data-t="title"></span></h1><div class="who"><b id="whoName"></b><select class="langSel"></select><button class="btn sm" id="logout" data-t="logout" data-ic="logout"></button></div></div>
 <div class="st" id="st"></div>
-<nav class="tabs" id="tabs"><button data-v="entry" data-t="tabEntry" data-ic="clip"></button><button data-v="rep" class="adm" data-t="tabRep" data-ic="chart"></button><button data-v="prop" class="adm" data-t="tabProp" data-ic="sliders"></button><button data-v="log" class="adm" data-t="tabLog" data-ic="clock"></button></nav>
+<nav class="tabs" id="tabs"><button data-v="entry" data-t="tabEntry" data-ic="clip"></button><button data-v="rep" id="tabRepBtn" data-t="tabRep" data-ic="chart"></button><button data-v="prop" class="adm" data-t="tabProp" data-ic="sliders"></button><button data-v="log" class="adm" data-t="tabLog" data-ic="clock"></button></nav>
 
 <section id="v-entry">
 <div class="card"><h2 data-t="hall" data-ic="factory" data-step="1"></h2><div class="halls" id="halls"></div><div class="hint hide" id="noHall" data-t="noHall"></div></div>
@@ -160,6 +160,7 @@ hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
   <div class="depo"><label data-t="color"></label><input id="color" list="colors" autocomplete="off" dir="auto" data-tp="colorPh"></div>
  </div>
  <div class="depo"><label data-t="lbl"></label><input id="lbl" list="lbls" autocomplete="off" dir="auto"></div>
+  <div class="depo"><label data-t="kind"></label><select id="kind"><option value="" data-t="kNone"></option><option value="order" data-t="kOrder"></option><option value="surplus" data-t="kSurplus"></option></select></div>
  <datalist id="colors"></datalist><datalist id="lbls"></datalist>
  <label data-t="len"></label><select id="len"></select>
  <input id="lenO" class="hide" type="number" inputmode="numeric" min="0" data-tp="lenO" style="margin-top:8px">
@@ -185,16 +186,18 @@ hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
 <div class="card"><h2 data-t="tabRep" data-ic="chart"></h2>
  <div class="filters">
   <div><label data-t="hall"></label><select id="fH"></select></div>
-  <div><label data-t="user"></label><select id="fU"></select></div>
+  <div class="adm"><label data-t="user"></label><select id="fU"></select></div>
   <div><label data-t="from"></label><input id="fF" type="date"></div>
   <div><label data-t="to"></label><input id="fT" type="date"></div>
-  <div><label data-t="q"></label><input id="fQ" dir="auto"></div>
+  <div><label data-t="kind"></label><select id="fK"><option value="" data-t="allK"></option><option value="order" data-t="kOrder"></option><option value="surplus" data-t="kSurplus"></option><option value="none" data-t="kNone"></option></select></div>
+   <div><label data-t="q"></label><input id="fQ" dir="auto"></div>
  </div>
  <div class="sum" id="rSum"></div>
  <div class="xbtns"><button class="btn p" id="xA" data-t="xA" data-ic="table"></button><button class="btn p" id="xB" data-t="xB" data-ic="cage"></button><button class="btn p" id="xP" data-t="xP" data-ic="file"></button><button class="btn" id="rXl" data-t="xlRep" data-ic="download"></button></div>
 </div>
 <div class="card"><h2 data-t="byHall" data-ic="factory"></h2><div class="tw"><table id="tH"></table></div></div>
 <div class="card"><h2 data-t="byUser" data-ic="users"></h2><div class="tw"><table id="tU"></table></div></div>
+<div class="card"><h2 data-t="byKind" data-ic="box"></h2><div class="tw"><table id="tK"></table></div></div>
 <div class="card"><h2 data-t="byCage" data-ic="cage"></h2><div class="tw"><table id="tC"></table></div></div>
 <div class="card"><h2 data-t="byMat" data-ic="box"></h2><div class="tw"><table id="tM"></table></div></div>
 <div class="card"><h2 data-t="detail" data-ic="list"></h2><div class="hint" id="dCnt"></div><div class="tw"><table id="tD"></table></div></div>
@@ -226,6 +229,7 @@ hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
  <div><label data-t="pin"></label><input id="uPin" type="password" inputmode="numeric" autocomplete="new-password"></div>
  <div><label data-t="role"></label><select id="uRole"><option value="user" data-t="rUser"></option><option value="admin" data-t="rAdmin"></option></select></div></div>
  <label data-t="uHalls"></label><div class="chk" id="uHalls"></div>
+  <div class="chk"><label><input type="checkbox" id="uRep"> <span data-t="uRep"></span></label></div>
  <div class="hint hide" id="uKeep" data-t="pinKeep"></div>
  <div class="btns"><button class="btn p" id="uSave" data-t="saveUser" data-ic="check"></button><button class="btn" id="uClr" data-t="cancel" data-ic="x"></button></div>
  <div class="tw" style="margin-top:12px"><table id="tUsr"></table></div>
@@ -265,7 +269,7 @@ aAdd:"added",aEdit:"edited",aDel:"deleted",logT:"History of changes",action:"Act
 mats:"Materials",users:"Users",imp:"Import from Excel",tpl:"Excel template",
 impHint:"Excel columns: Code, Name, Weight (kg/m), Picture. A picture placed in a row is attached to that row's material. Codes that already exist are updated. Download the template – it already has all the codes.",
 impDone:(a,u)=>`Import done: ${a} new, ${u} updated.`,impNone:"No rows found. Check the column titles.",matNew:"Add / edit a material",saveMat:"Save material",needCode:"Please enter the code.",matSaved:"Material saved.",matDelQ:"Delete this material from the list?",searchMats:"Search materials…",shown:(n,m)=>`${n} of ${m}`,
-role:"Role",rAdmin:"Admin",rUser:"User",uHalls:"Halls this user can count",addUser:"Add / edit a user",saveUser:"Save user",active:"Active",disabled:"Disabled",disable:"Disable",enable:"Enable",
+role:"Role",rAdmin:"Admin",rUser:"User",uHalls:"Halls this user can count",kind:"Type",kOrder:"Order",kSurplus:"Surplus",kNone:"— not set —",allK:"All types",byKind:"By type (Order / Surplus)",uRep:"Can view reports (own counts only)",addUser:"Add / edit a user",saveUser:"Save user",active:"Active",disabled:"Disabled",disable:"Disable",enable:"Enable",
 pinKeep:"Leave the PIN empty to keep the old one.",needName:"Please enter the name.",needPin:"The PIN must be at least 4 digits.",needHall:"Choose at least one hall.",userSaved:"User saved.",lastAdmin:"At least one active admin is needed.",nameTaken:"This name is already used.",
 stLocal:"Saved on this device only (no sync)",stOff:n=>"Offline – saved on this device"+(n?` · ${n} waiting to sync`:""),stSync:n=>`Syncing ${n}…`,stOk:"Online · synced with everyone"},
 
@@ -288,7 +292,7 @@ aAdd:"أضاف",aEdit:"عدّل",aDel:"حذف",logT:"سجل التغييرات",
 mats:"المواد",users:"المستخدمون",imp:"استيراد من Excel",tpl:"قالب Excel",
 impHint:"أعمدة Excel: الكود، الاسم، الوزن (كغ/م)، الصورة. الصورة الموضوعة في صف تُربط بمادة ذلك الصف. الأكواد الموجودة يتم تحديثها. حمّل القالب – فيه كل الأكواد.",
 impDone:(a,u)=>`تم الاستيراد: ${a} جديد، ${u} محدّث.`,impNone:"لم يتم العثور على صفوف. تحقق من عناوين الأعمدة.",matNew:"إضافة / تعديل مادة",saveMat:"حفظ المادة",needCode:"الرجاء إدخال الكود.",matSaved:"تم حفظ المادة.",matDelQ:"حذف هذه المادة من القائمة؟",searchMats:"ابحث في المواد…",shown:(n,m)=>`${n} من ${m}`,
-role:"الصلاحية",rAdmin:"مدير",rUser:"مستخدم",uHalls:"القاعات المسموحة لهذا المستخدم",addUser:"إضافة / تعديل مستخدم",saveUser:"حفظ المستخدم",active:"فعّال",disabled:"موقوف",disable:"إيقاف",enable:"تفعيل",
+role:"الصلاحية",rAdmin:"مدير",rUser:"مستخدم",uHalls:"القاعات المسموحة لهذا المستخدم",kind:"النوع",kOrder:"طلبية",kSurplus:"فائض",kNone:"— غير محدد —",allK:"كل الأنواع",byKind:"حسب النوع (طلبية / فائض)",uRep:"يستطيع رؤية التقارير (جرده فقط)",addUser:"إضافة / تعديل مستخدم",saveUser:"حفظ المستخدم",active:"فعّال",disabled:"موقوف",disable:"إيقاف",enable:"تفعيل",
 pinKeep:"اترك الرمز فارغاً للإبقاء على القديم.",needName:"الرجاء إدخال الاسم.",needPin:"الرمز يجب أن يكون 4 أرقام على الأقل.",needHall:"اختر قاعة واحدة على الأقل.",userSaved:"تم حفظ المستخدم.",lastAdmin:"يجب وجود مدير فعّال واحد على الأقل.",nameTaken:"هذا الاسم مستخدم مسبقاً.",
 stLocal:"محفوظ على هذا الجهاز فقط (بدون مزامنة)",stOff:n=>"بدون إنترنت – محفوظ على هذا الجهاز"+(n?` · ${n} بانتظار المزامنة`:""),stSync:n=>`جارٍ مزامنة ${n}…`,stOk:"متصل · متزامن مع الجميع"},
 
@@ -311,7 +315,7 @@ aAdd:"زێدەکر",aEdit:"دەستکاری کر",aDel:"ژێبر",logT:"تۆما
 mats:"ماددە",users:"بکارهێنەر",imp:"هاوردەکرن ژ Excel",tpl:"قالبێ Excel",
 impHint:"ستوینێن Excel: کۆد، ناڤ، کێش (کگم/م)، وێنە. وێنەیێ د رێزەکێ دا ب ماددەیێ وێ رێزێ ڤە دهێتە گرێدان. کۆدێن هەین دێ هێنە نووکرن. قالبی داگرە – هەمی کۆد تێدا هەنە.",
 impDone:(a,u)=>`هاوردەکرن ب دوماهی هات: ${a} نوو، ${u} هاتنە نووکرن.`,impNone:"چ رێز نەهاتنە دیتن. ناڤێن ستوینان کۆنترۆڵ بکە.",matNew:"زێدەکرن / دەستکاریکرنا ماددەی",saveMat:"پاشەکەفتکرنا ماددەی",needCode:"تکایە کۆدی بنڤیسە.",matSaved:"ماددە هاتە پاشەکەفتکرن.",matDelQ:"ئەڤ ماددە ژ لیستێ بهێتە ژێبرن؟",searchMats:"ل ماددەیان بگەڕە…",shown:(n,m)=>`${n} ژ ${m}`,
-role:"دەستهەلات",rAdmin:"ئەدمین",rUser:"بکارهێنەر",uHalls:"ئەو هۆڵێن ڤی بکارهێنەری دشێت جەرد بکەت",addUser:"زێدەکرن / دەستکاریکرنا بکارهێنەری",saveUser:"پاشەکەفتکرنا بکارهێنەری",active:"چالاک",disabled:"راوەستاندی",disable:"راوەستاندن",enable:"چالاککرن",
+role:"دەستهەلات",rAdmin:"ئەدمین",rUser:"بکارهێنەر",uHalls:"ئەو هۆڵێن ڤی بکارهێنەری دشێت جەرد بکەت",kind:"جۆر",kOrder:"ئۆردەر",kSurplus:"زێدە",kNone:"— نەهاتیە دیارکرن —",allK:"هەمی جۆر",byKind:"ب پێی جۆری (ئۆردەر / زێدە)",uRep:"دشێت ڕاپۆرتێ ببینیت (تنێ جەردا خۆ)",addUser:"زێدەکرن / دەستکاریکرنا بکارهێنەری",saveUser:"پاشەکەفتکرنا بکارهێنەری",active:"چالاک",disabled:"راوەستاندی",disable:"راوەستاندن",enable:"چالاککرن",
 pinKeep:"ژمارا نهێنی ڤالا بهێلە دا یا کەڤن بمینیت.",needName:"تکایە ناڤی بنڤیسە.",needPin:"ژمارا نهێنی دڤێت لایێ کێم ٤ ژمار بن.",needHall:"لایێ کێم ئێک هۆڵ هەلبژێرە.",userSaved:"بکارهێنەر هاتە پاشەکەفتکرن.",lastAdmin:"لایێ کێم ئێک ئەدمینێ چالاک پێدڤی یە.",nameTaken:"ئەڤ ناڤە بەری نوکە هاتیە بکارئینان.",
 stLocal:"تەنێ ل سەر ڤی ئامیری پاشەکەفتە (بێ هەماهەنگی)",stOff:n=>"بێ ئینتەرنێت – ل سەر ڤی ئامیری پاشەکەفتە"+(n?` · ${n} چاڤەڕێی هەماهەنگیێ`:""),stSync:n=>`هەماهەنگکرن ${n}…`,stOk:"ب ئینتەرنێتە · ل گەل هەمیان هەماهەنگە"}};
 const DEF_LEN=6000;
@@ -390,6 +394,7 @@ function colorsDL(){const dl=(id,k,f)=>{const s=new Set(optList(k).map(o=>o.name
 // ---------- users ----------
 let me=null;
 const isAdm=()=>!!me&&me.role==="admin";
+const canRep=()=>isAdm()||(!!me&&!!me.rep);
 const nameOf=id=>{const u=S.users.get(id);return u?u.name:"—"};
 const myHalls=()=>!me?[]:isAdm()?HALLS:HALLS.filter(h=>(me.halls||HALLS).includes(h));
 const activeAdmins=()=>S.users.live().filter(u=>u.role==="admin"&&u.active!==false);
@@ -426,7 +431,7 @@ $("logout").onclick=logout;
 
 let view="entry",hall="DEPO";
 function enterApp(){$("login").classList.add("hide");$("app").classList.remove("hide");
- document.body.classList.toggle("isadm",isAdm());$("whoName").innerHTML=ic("user")+esc(me.name+(isAdm()?" ("+t("rAdmin")+")":""));
+ document.body.classList.toggle("isadm",isAdm());$("tabRepBtn").classList.toggle("hide",!canRep());$("whoName").innerHTML=ic("user")+esc(me.name+(isAdm()?" ("+t("rAdmin")+")":""));
  if(!myHalls().includes(hall))hall=myHalls()[0]||"";
  if(!isAdm()&&view!=="entry")view="entry";
  setView(view);drawHalls();applyHall();fillFilters();renderAll();updStatus()}
@@ -472,8 +477,22 @@ function prodChanged(picked){const[code]=splitProd(pi.value);const m=matOf(code)
 function compress(blob,max=720){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob);const im=new Image();
  im.onload=()=>{let m=max,q=.65,d;for(let k=0;k<6;k++){const s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext("2d").drawImage(im,0,0,c.width,c.height);d=c.toDataURL("image/jpeg",q);if(d.length<170000)break;m*=.8;q-=.06}URL.revokeObjectURL(u);res(d)};
  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
+
+// ---------- photo source chooser (camera / gallery) ----------
+function pickPhoto(inp){
+ const L=lang==="en"?["Take a photo","Choose from gallery","Cancel"]:lang==="ar"?["التقاط صورة","اختيار من المعرض","إلغاء"]:["وێنەکێ بگرە","ژ گالەریێ هەلبژێرە","هەلوەشاندن"];
+ const w=document.createElement("div");
+ w.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;display:flex;align-items:flex-end;justify-content:center;padding:12px";
+ const box=document.createElement("div");
+ box.style.cssText="background:var(--card);width:100%;max-width:420px;border-radius:14px;padding:12px;display:grid;gap:8px;margin-bottom:env(safe-area-inset-bottom,0px)";
+ const mk=(txt,fn,cls)=>{const b=document.createElement("button");b.type="button";b.className="btn "+(cls||"");b.textContent=txt;b.onclick=()=>{w.remove();if(fn)fn()};box.append(b)};
+ mk(L[0],()=>{inp.setAttribute("capture","environment");inp.click()},"p");
+ mk(L[1],()=>{inp.removeAttribute("capture");inp.click()});
+ mk(L[2]);
+ w.onclick=e=>{if(e.target===w)w.remove()};
+ w.append(box);document.body.append(w)}
 function photoField(fileId,btnId,rmId,imgId,max,cb){const o={v:"",set(v){o.v=v||"";$(imgId).classList.toggle("hide",!o.v);$(rmId).classList.toggle("hide",!o.v);if(o.v)$(imgId).src=o.v}};
- $(btnId).onclick=()=>$(fileId).click();$(rmId).onclick=()=>{o.set("");cb&&cb()};
+ $(btnId).onclick=()=>pickPhoto($(fileId));$(rmId).onclick=()=>{o.set("");cb&&cb()};
  $(fileId).onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{o.set(await compress(f,max));cb&&cb()}catch(err){}};return o}
 const P1=photoField("pfile","pbtn","prm","pimg",720),P2=photoField("mFile","mPb","mPr","mImg",480);
 let gLoaded=false,editCage=null;
@@ -486,7 +505,7 @@ function loadCagePhoto(){if(editCage)return;const c=$("cage").value.trim();const
 // ---------- entry form ----------
 let editId=null;
 function setFormTitles(){const d=hall==="DEPO";$("ft").textContent=editId?t("editE"):t(d?"newD":"newE");$("save").innerHTML=ic("check")+esc(editId?t("upd"):t(d?"saveD":"save"))}
-function resetItem(){editId=null;["prod","num","color","lbl","lenO"].forEach(i=>$(i).value="");$("len").value="";$("lenO").classList.toggle("hide",hall==="DEPO");$("minfo").classList.add("hide");P1.set("");setFormTitles();$("cancel").classList.add("hide");if(typeof applyMode==="function")applyMode()}
+function resetItem(){editId=null;["prod","num","color","lbl","lenO"].forEach(i=>$(i).value="");$("kind").value="";$("len").value="";$("lenO").classList.toggle("hide",hall==="DEPO");$("minfo").classList.add("hide");P1.set("");setFormTitles();$("cancel").classList.add("hide");if(typeof applyMode==="function")applyMode()}
 $("cancel").onclick=()=>{resetItem();render()};
 const lblOf=r=>r.lbl??r.pack??"";
 const sumTxt=r=>[t(r.hall),cageOf(r)?t("cage")+" "+cageOf(r):"",lblOf(r)?t("lbl")+" "+lblOf(r):"",r.code+(r.name?" "+r.name:""),r.color,`${r.num}×${r.len}${t("mm")}`].filter(Boolean).join(" · ");
@@ -499,7 +518,7 @@ $("save").onclick=()=>{
  if(!dep&&!$("cage").value.trim()){$("cage").focus();return flash(t("needCage"),1)}
  let L=dep?$("len").value:$("lenO").value;if(L==="other")L=$("lenO").value;if(L===""||L==null)L=DEF_LEN;if(+L<=0)return flash(t("needL"),1);
  const[code,name]=splitProd(pr);const m=matOf(code);
- const r={id:editId||"c_"+uid(),hall:h,cage:dep?"":$("cage").value.trim(),lbl:dep?$("lbl").value.trim():"",
+ const r={id:editId||"c_"+uid(),hall:h,cage:dep?"":$("cage").value.trim(),lbl:dep?$("lbl").value.trim():"",kind:dep?$("kind").value:"",
   color:dep?$("color").value.trim():"",code,name,num:+n,len:+L,w:m&&m.weight?+m.weight:null,photo:dep?P1.v:(prev?prev.photo||"":""),by:prev?(prev.by||me.id):me.id,time:prev?prev.time:now()};
  if(prev){r.edBy=me.id;r.edTime=now()}
  if(!S.counts.put(r))return;addLog(prev?"edit":"add",r,prev);
@@ -508,16 +527,16 @@ $("save").onclick=()=>{
 // ---------- many materials in one cage ----------
 function addRow(){const dep=hall==="DEPO";const el=document.createElement("div");el.className="mrow"+(dep?" dep":"");el._photo="";
  el.innerHTML=`<div class="combo"><span class="fl" data-k="product"></span><input class="mp" dir="auto" autocomplete="off"><div class="list hide"></div></div><label class="f"><span class="fl" data-k="num"></span><input class="mn" type="number" inputmode="numeric" min="0"></label><label class="f"><span class="fl" data-k="lenMm"></span><input class="ml" type="number" inputmode="numeric" min="0" list="lens"></label>`+
-  (dep?`<label class="f"><span class="fl" data-k="color"></span><input class="mc" list="colors" dir="auto" autocomplete="off"></label><label class="f"><span class="fl" data-k="lbl"></span><input class="mlb" list="lbls" dir="auto" autocomplete="off"></label><div class="mph"><span class="fl" data-k="pic"></span><div class="pp"><img class="hide" alt=""><button type="button" class="btn sm" aria-label="camera">${ic("camera")}</button><input type="file" accept="image/*" class="hide"></div></div>`:"")+`<button type="button" class="btn sm d mx" aria-label="✕">${ic("x")}</button>`;
+  (dep?`<label class="f"><span class="fl" data-k="color"></span><input class="mc" list="colors" dir="auto" autocomplete="off"></label><label class="f"><span class="fl" data-k="lbl"></span><input class="mlb" list="lbls" dir="auto" autocomplete="off"></label><label class="f"><span class="fl" data-k="kind"></span><select class="mk"><option value=""></option><option value="order"></option><option value="surplus"></option></select></label><div class="mph"><span class="fl" data-k="pic"></span><div class="pp"><img class="hide" alt=""><button type="button" class="btn sm" aria-label="camera">${ic("camera")}</button><input type="file" accept="image/*" class="hide"></div></div>`:"")+`<button type="button" class="btn sm d mx" aria-label="✕">${ic("x")}</button>`;
  const mp=el.querySelector(".mp");attachCombo(mp,el.querySelector(".list"),()=>{const c=el.querySelector(".mc");if(!c||c.value)return;const m=matOf(splitProd(mp.value)[0]);if(m&&m.color&&!/[,،;\/]/.test(m.color))c.value=m.color});
- if(dep){const f=el.querySelector("input[type=file]"),im=el.querySelector(".mph img");el.querySelector(".mph button").onclick=()=>f.click();
+ if(dep){const f=el.querySelector("input[type=file]"),im=el.querySelector(".mph img");el.querySelector(".mph button").onclick=()=>pickPhoto(f);
   f.onchange=async e=>{const x=e.target.files[0];e.target.value="";if(!x)return;try{el._photo=await compress(x);im.src=el._photo;im.classList.remove("hide")}catch(err){}}}
  el.querySelector(".mx").onclick=()=>{el.remove();if(!$("mrows").children.length)addRow()};
  $("mrows").append(el);rowLabels();return el}
 function rowLabels(){const dep=hall==="DEPO";
- $("mhead").className="mrow mhead"+(dep?" dep":"");$("mhead").innerHTML=[t("product"),t("num"),t("lenMm")].concat(dep?[t("color"),t("lbl"),t("pic")]:[]).map(x=>`<span>${esc(x)}</span>`).join("")+"<span></span>";
+ $("mhead").className="mrow mhead"+(dep?" dep":"");$("mhead").innerHTML=[t("product"),t("num"),t("lenMm")].concat(dep?[t("color"),t("lbl"),t("kind"),t("pic")]:[]).map(x=>`<span>${esc(x)}</span>`).join("")+"<span></span>";
  $("lens").innerHTML=D.l.map(x=>`<option value="${x}">`).join("");
- [...$("mrows").children].forEach(el=>{el.querySelectorAll(".fl").forEach(x=>x.textContent=t(x.dataset.k));el.querySelector(".mp").placeholder=t("search");el.querySelector(".mn").placeholder="0";el.querySelector(".ml").placeholder=String(DEF_LEN);
+ [...$("mrows").children].forEach(el=>{el.querySelectorAll(".fl").forEach(x=>x.textContent=t(x.dataset.k));el.querySelectorAll(".mk option").forEach(o=>o.textContent=t(o.value==="order"?"kOrder":o.value==="surplus"?"kSurplus":"kNone"));el.querySelector(".mp").placeholder=t("search");el.querySelector(".mn").placeholder="0";el.querySelector(".ml").placeholder=String(DEF_LEN);
   })}
 function resetRows(){$("mrows").innerHTML="";for(let k=0;k<3;k++)addRow();mTitles()}
 function mTitles(){const dep=hall==="DEPO";$("mt").textContent=editCage?t("editCageT",editCage.cage||t("noCage")):t(dep?"newMD":"newM");$("saveAll").innerHTML=ic("check")+esc(editCage?t("saveCage"):t(dep?"saveAllD":"saveAll"));$("cancelCage").classList.toggle("hide",!editCage)}
@@ -531,14 +550,14 @@ $("addRow").onclick=()=>addRow().querySelector(".mp").focus();
 $("saveAll").onclick=()=>{if(!me||!hall||$("saveAll").disabled)return;$("saveAll").disabled=true;setTimeout(()=>$("saveAll").disabled=false,900);const dep=hall==="DEPO";const cage=dep?"":$("cage").value.trim();const out=[];
  if(!dep&&!cage){$("cage").focus();$("cageCard").scrollIntoView({behavior:"smooth",block:"center"});return flash(t("needCage"),1)}
  for(const el of $("mrows").children){const P=el.querySelector(".mp"),N=el.querySelector(".mn"),L=el.querySelector(".ml");const p=P.value.trim(),n=N.value,l=L.value;
-  const mc=el.querySelector(".mc"),mlb=el.querySelector(".mlb");const col=mc?mc.value.trim():"",lb=mlb?mlb.value.trim():"";
+  const mc=el.querySelector(".mc"),mlb=el.querySelector(".mlb");const col=mc?mc.value.trim():"",lb=mlb?mlb.value.trim():"";const mk=el.querySelector(".mk"),kd=mk?mk.value:"";
   if(!p&&n===""&&l===""&&!col&&!lb&&!el._photo)continue;
   if(!p){P.focus();return flash(t("needP"),1)}if(n===""||+n<0){N.focus();return flash(t("needN"),1)}const ln=l===""?DEF_LEN:+l;if(ln<=0){L.focus();return flash(t("needL"),1)}
   const[code,name]=splitProd(p);const m=matOf(code);
   const prev=el._id?S.counts.get(el._id):null;
   if(prev){const r={...prev,cage,code,name,num:+n,len:ln,w:m&&m.weight?+m.weight:prev.w};
    if(r.cage!==cageOf(prev)||r.code!==prev.code||r.num!==prev.num||r.len!==prev.len){r.edBy=me.id;r.edTime=now();out.push([r,prev])}else out.push([null,prev])}
-  else out.push([{id:"c_"+uid(),hall,cage,lbl:lb,color:col,code,name,num:+n,len:ln,w:m&&m.weight?+m.weight:null,photo:el._photo||"",by:me.id,time:now()},null])}
+  else out.push([{id:"c_"+uid(),hall,cage,lbl:lb,kind:kd,color:col,code,name,num:+n,len:ln,w:m&&m.weight?+m.weight:null,photo:el._photo||"",by:me.id,time:now()},null])}
  const keep=new Set(out.filter(x=>x[1]).map(x=>x[1].id));
  const dels=editCage?editCage.ids.filter(id=>!keep.has(id)).map(id=>S.counts.get(id)).filter(Boolean):[];
  if(!out.length&&!dels.length){$("mrows").querySelector(".mp").focus();return flash(t("needP"),1)}
@@ -562,7 +581,7 @@ function render(){if(!me||!hall)return;const all=isAdm()&&$("scope").value==="al
  $("recs").innerHTML=order.map(([k,items])=>{const f=items[0];const sp=items.reduce((s,r)=>s+(+r.num||0),0),sk=items.reduce((s,r)=>s+kgOf(r),0);
   if(!items.length)return"";if(dep)return `<div class="grp">`+recHtml(items)+`</div>`;
   return `<details class="grp ${k===cur&&cur?"cur":""}" data-k="${esc(k)}" ${openCages.has(hall+"|"+k)?"open":""}><summary class="gh">${cagePhoto(hall,k)?`<img src="${cagePhoto(hall,k)}" alt="">`:""}<div><b>${esc(t("cage"))}: ${k?esc(k):esc(t("noCage"))}</b><br><span class="mu">${items.length} ${esc(t("items"))} · ${fmt(sp,0)} ${esc(t("sumP"))} · ${fmt(sk)} ${esc(t("kg"))}</span></div>${items.some(canEdit)?`<span class="gb"><button class="btn sm p" data-g="${esc(k)}">${ic("edit")}${esc(t("editCage"))}</button><button class="btn sm d" data-gd="${esc(k)}">${ic("trash")}${esc(t("cageDel"))}</button></span>`:""}<span class="chev">${ic("chev")}</span></summary>`+recHtml(items)+`</details>`}).join("")||`<div class="hint">${esc(t("none"))}</div>`}
-function recHtml(items){return items.map(r=>{const w=wOf(r);return `<div class="rec ${r.id===editId?"edit":""}">${imgOk(r.photo)?`<img src="${r.photo}" alt="">`:""}<div class="i"><b>${esc(r.code)}</b> <span dir="auto">${esc(r.name)}</span>${r.color?` <span class="tag" dir="auto">${esc(r.color)}</span>`:""}${lblOf(r)?` <span class="tag" dir="auto">${esc(t("lbl"))}: ${esc(lblOf(r))}</span>`:""}<br>${esc(t("rec",r.num,r.len))}<br>${w?`<span class="calc" dir="ltr">${fmt(w,3)} kg/m × ${fmt(r.len/1000,3)} m = ${fmt(pieceKg(r),3)} kg × ${r.num} = <b>${fmt(kgOf(r))} kg</b></span>`:`<span class="mu">${esc(t("noW"))}</span>`}<br><span class="mu">${esc(t("by"))} ${esc(nameOf(r.by))} · ${dt(r.time)}${r.edTime?` · ${esc(t("edited"))}: ${esc(nameOf(r.edBy))} ${dt(r.edTime)}`:""}</span></div>${canEdit(r)?`<div class="a"><button class="btn sm" data-e="${esc(r.id)}">${ic("edit")}${esc(t("edit"))}</button><button class="btn sm d" data-d="${esc(r.id)}">${ic("trash")}${esc(t("del"))}</button></div>`:""}</div>`}).join("")}
+function recHtml(items){return items.map(r=>{const w=wOf(r);return `<div class="rec ${r.id===editId?"edit":""}">${imgOk(r.photo)?`<img src="${r.photo}" alt="">`:""}<div class="i"><b>${esc(r.code)}</b> <span dir="auto">${esc(r.name)}</span>${r.color?` <span class="tag" dir="auto">${esc(r.color)}</span>`:""}${lblOf(r)?` <span class="tag" dir="auto">${esc(t("lbl"))}: ${esc(lblOf(r))}</span>`:""}${r.kind?` <span class="tag">${esc(t(r.kind==="order"?"kOrder":"kSurplus"))}</span>`:""}<br>${esc(t("rec",r.num,r.len))}<br>${w?`<span class="calc" dir="ltr">${fmt(w,3)} kg/m × ${fmt(r.len/1000,3)} m = ${fmt(pieceKg(r),3)} kg × ${r.num} = <b>${fmt(kgOf(r))} kg</b></span>`:`<span class="mu">${esc(t("noW"))}</span>`}<br><span class="mu">${esc(t("by"))} ${esc(nameOf(r.by))} · ${dt(r.time)}${r.edTime?` · ${esc(t("edited"))}: ${esc(nameOf(r.edBy))} ${dt(r.edTime)}`:""}</span></div>${canEdit(r)?`<div class="a"><button class="btn sm" data-e="${esc(r.id)}">${ic("edit")}${esc(t("edit"))}</button><button class="btn sm d" data-d="${esc(r.id)}">${ic("trash")}${esc(t("del"))}</button></div>`:""}</div>`}).join("")}
 const openCages=new Set();
 $("recs").addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details[data-k]"))return;const key=hall+"|"+d.dataset.k;if(d.open)openCages.add(key);else openCages.delete(key)},true);
 $("scope").onchange=render;
@@ -574,7 +593,7 @@ $("recs").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b
   if(editCage&&editCage.cage===k){editCage=null;resetRows()}flash(t("cageDeleted"));renderAll();push();return}
  if(ed){const r=S.counts.get(ed);if(!r||!canEdit(r))return;if(editCage){editCage=null;resetRows()}editId=ed;
   $("prod").value=r.name&&r.name!==r.code?r.code+" — "+r.name:r.code;$("num").value=r.num;$("color").value=r.color||"";
-  $("cage").value=cageOf(r);$("lbl").value=lblOf(r);
+  $("cage").value=cageOf(r);$("lbl").value=lblOf(r);$("kind").value=r.kind||"";
   if(r.hall!=="DEPO"){$("lenO").value=r.len}else if(D.l.includes(+r.len)){$("len").value=r.len;$("lenO").classList.add("hide")}else{$("len").value="other";$("lenO").value=r.len;$("lenO").classList.remove("hide")}
   P1.set(r.photo);prodChanged();setFormTitles();$("cancel").classList.remove("hide");applyMode();render();$("fc").scrollIntoView({behavior:"smooth"})}
  if(de){const r=S.counts.get(de);if(!r||!canEdit(r)||!(await ask(t("delQ"))))return;
@@ -587,8 +606,8 @@ function fillFilters(){const keep=["fH","fU","lU"].map(i=>$(i).value);
  const uo=`<option value="">${esc(t("allU"))}</option>`+us.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join("");
  $("fU").innerHTML=uo;$("lU").innerHTML=uo;["fH","fU","lU"].forEach((i,k)=>{$(i).value=keep[k];if($(i).value!==keep[k])$(i).value=""})}
 const dayOf=s=>{const d=new Date(s);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-function repRows(){const h=$("fH").value,u=$("fU").value,f=$("fF").value,to=$("fT").value,q=$("fQ").value.trim().toLowerCase();
- return S.counts.live().filter(r=>(!h||r.hall===h)&&(!u||r.by===u)&&(!f||dayOf(r.time)>=f)&&(!to||dayOf(r.time)<=to)&&
+function repRows(){const h=$("fH").value,u=isAdm()?$("fU").value:(me?me.id:"-"),f=$("fF").value,to=$("fT").value,q=$("fQ").value.trim().toLowerCase(),k=$("fK").value;
+ return S.counts.live().filter(r=>(!h||r.hall===h)&&(!u||r.by===u)&&(!k||(k==="none"?!r.kind:r.kind===k))&&(!f||dayOf(r.time)>=f)&&(!to||dayOf(r.time)<=to)&&
   (!q||[r.code,r.name,cageOf(r),lblOf(r),r.color].some(x=>String(x||"").toLowerCase().includes(q)))).sort((a,b)=>(a.time||"")<(b.time||"")?-1:1)}
 function matLenGroups(rows){const m=new Map();agg(rows,r=>r.code+"|"+(+r.len||0)).forEach(g=>{const c=g.first.code;if(!m.has(c))m.set(c,[]);m.get(c).push(g)});
  return[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([c,gs])=>[c,gs.sort((a,b)=>(+a.first.len)-(+b.first.len))])}
@@ -598,13 +617,15 @@ const tot=rows=>agg(rows,()=>"*")[0]||{n:0,p:0,mt:0,kg:0,cages:new Set(),mats:ne
 function table(id,head,rows,numCols,totalRow){const th=head.map((h,i)=>`<th class="${numCols.includes(i)?"n":""}">${esc(h)}</th>`).join("");
  const cell=(v,i,raw)=>`<td class="${numCols.includes(i)?"n":""}" dir="auto">${raw?v:esc(v)}</td>`;
  $(id).innerHTML=`<thead><tr>${th}</tr></thead><tbody>`+rows.map(r=>`<tr>${r.map((v,i)=>v&&v.raw!=null?cell(v.raw,i,1):cell(v,i)).join("")}</tr>`).join("")+(totalRow?`<tr class="tot">${totalRow.map((v,i)=>cell(v,i)).join("")}</tr>`:"")+`</tbody>`}
-function renderRep(){if(!isAdm()||view!=="rep")return;const rows=repRows(),T0=tot(rows);
+function renderRep(){if(!canRep()||view!=="rep")return;const rows=repRows(),T0=tot(rows);
  $("rSum").innerHTML=[[t("sumCages"),T0.cages.size],[t("sumE"),T0.n],[t("sumP"),fmt(T0.p,0)],[t("sumK"),fmt(T0.kg)]].map(([a,b])=>`<div><b>${esc(String(b))}</b><span>${esc(a)}</span></div>`).join("");
  const H=[t("sumCages"),t("sumE"),t("nMat"),t("sumP"),t("sumM"),t("sumK")];
  const line=g=>[g.cages.size,g.n,g.mats.size,fmt(g.p,0),fmt(g.mt),fmt(g.kg)];
  const totL=["",T0.cages.size,T0.n,T0.mats.size,fmt(T0.p,0),fmt(T0.mt),fmt(T0.kg)];totL[0]=t("total");
  table("tH",[t("hallC"),...H],agg(rows,r=>r.hall).map(g=>[t(g.k),...line(g)]),[1,2,3,4,5,6],totL);
  table("tU",[t("user"),...H],agg(rows,r=>r.by||"").sort((a,b)=>b.kg-a.kg).map(g=>[nameOf(g.k),...line(g)]),[1,2,3,4,5,6],totL);
+ const kr=rows.filter(r=>r.hall==="DEPO"),KT=tot(kr),kn=k=>t(k==="order"?"kOrder":k==="surplus"?"kSurplus":"kNone");
+ table("tK",[t("kind"),...H],agg(kr,r=>r.kind||"").sort((a,b)=>b.kg-a.kg).map(g=>[kn(g.k),...line(g)]),[1,2,3,4,5,6],[t("total"),KT.cages.size,KT.n,KT.mats.size,fmt(KT.p,0),fmt(KT.mt),fmt(KT.kg)]);
  const cr=rows.filter(r=>r.hall!=="DEPO"),TC=tot(cr);
  const th=(a,n)=>`<th class="${n?"n":""}">${esc(a)}</th>`;
  $("tC").innerHTML=`<thead><tr>${th(t("pic"))}${th(t("cage"))}${th(t("code"))}${th(t("pname"))}${th(t("num"),1)}${th(t("len"),1)}${th(t("sumK"),1)}</tr></thead><tbody>`+
@@ -617,9 +638,9 @@ function renderRep(){if(!isAdm()||view!=="rep")return;const rows=repRows(),T0=to
    (gs.length>1?`<tr class="sub"><td colspan="4">${esc(t("total"))} ${esc(code)}</td><td class="n">${fmt(gs.reduce((a,g)=>a+g.p,0),0)}</td><td class="n">${fmt(gs.reduce((a,g)=>a+g.mt,0))}</td><td class="n">${fmt(gs.reduce((a,g)=>a+g.kg,0))}</td></tr>`:"")).join("")+
   `<tr class="tot"><td colspan="4">${esc(t("total"))}</td><td class="n">${fmt(T0.p,0)}</td><td class="n">${fmt(T0.mt)}</td><td class="n">${fmt(T0.kg)}</td></tr></tbody>`;
  const lim=rows.slice().reverse().slice(0,300);$("dCnt").textContent=rows.length>300?t("dShown",300,rows.length):"";
- table("tD",[t("pic"),t("time"),t("user"),t("hallC"),t("cage"),t("lbl"),t("code"),t("pname"),t("color"),t("num"),t("len"),t("wt"),t("wPiece"),t("sumK"),t("editedBy")],
-  lim.map(r=>[{raw:recPhoto(r)?`<img src="${recPhoto(r)}" alt="">`:""},dt(r.time),nameOf(r.by),t(r.hall),cageOf(r),lblOf(r),r.code,r.name||"",r.color||"",r.num,r.len,wOf(r)?fmt(wOf(r),3):t("noW"),wOf(r)?fmt(pieceKg(r),3):"",wOf(r)?fmt(kgOf(r)):"",r.edTime?nameOf(r.edBy)+" "+dt(r.edTime):""]),[9,10,11,12,13])}
-["fH","fU","fF","fT","fQ"].forEach(i=>$(i).addEventListener(i==="fQ"?"input":"change",renderRep));
+ table("tD",[t("pic"),t("time"),t("user"),t("hallC"),t("cage"),t("lbl"),t("code"),t("pname"),t("color"),t("kind"),t("num"),t("len"),t("wt"),t("wPiece"),t("sumK"),t("editedBy")],
+  lim.map(r=>[{raw:recPhoto(r)?`<img src="${recPhoto(r)}" alt="">`:""},dt(r.time),nameOf(r.by),t(r.hall),cageOf(r),lblOf(r),r.code,r.name||"",r.color||"",r.kind?t(r.kind==="order"?"kOrder":"kSurplus"):"",r.num,r.len,wOf(r)?fmt(wOf(r),3):t("noW"),wOf(r)?fmt(pieceKg(r),3):"",wOf(r)?fmt(kgOf(r)):"",r.edTime?nameOf(r.edBy)+" "+dt(r.edTime):""]),[10,11,12,13,14])}
+["fH","fU","fF","fT","fQ","fK"].forEach(i=>$(i).addEventListener(i==="fQ"?"input":"change",renderRep));
 
 // ---------- downloads & excel ----------
 async function saveFile(name,blob){const dl=await cuse("downloads");
@@ -817,7 +838,7 @@ function renderOpts(){if(!isAdm()||view!=="prop")return;const chip=o=>`<span cla
 // ---------- properties: users ----------
 let uEdit=null;
 function drawUHalls(sel){$("uHalls").innerHTML=HALLS.map(h=>`<label><input type="checkbox" value="${h}" ${sel.includes(h)?"checked":""}> ${esc(t(h))}</label>`).join("")}
-function clearUser(){uEdit=null;$("uName").value="";$("uPin").value="";$("uRole").value="user";$("uKeep").classList.add("hide");drawUHalls(HALLS)}
+function clearUser(){uEdit=null;$("uName").value="";$("uPin").value="";$("uRole").value="user";$("uRep").checked=false;$("uKeep").classList.add("hide");drawUHalls(HALLS)}
 $("uClr").onclick=clearUser;
 $("uSave").onclick=async()=>{const name=$("uName").value.trim();if(!name)return flash(t("needName"),1);
  const pin=$("uPin").value.trim();const prev=uEdit?S.users.get(uEdit):null;
@@ -826,14 +847,14 @@ $("uSave").onclick=async()=>{const name=$("uName").value.trim();if(!name)return 
  const role=$("uRole").value;const halls=[...$("uHalls").querySelectorAll("input:checked")].map(x=>x.value);
  if(role!=="admin"&&!halls.length)return flash(t("needHall"),1);
  if(prev&&prev.role==="admin"&&role!=="admin"&&prev.active!==false&&activeAdmins().length<=1)return flash(t("lastAdmin"),1);
- const u={...(prev||{id:"u_"+uid(),active:true,time:now()}),name,role,halls};if(pin)u.pin=await hpin(pin);
+ const u={...(prev||{id:"u_"+uid(),active:true,time:now()}),name,role,halls,rep:$("uRep").checked};if(pin)u.pin=await hpin(pin);
  if(!S.users.put(u))return;if(me&&u.id===me.id){me=u;enterApp()}clearUser();fillFilters();renderUsers();flash(t("userSaved"));push()};
 function renderUsers(){if(!isAdm()||view!=="prop")return;const us=S.users.live().sort((a,b)=>a.name.localeCompare(b.name));
  const cnt=id=>S.counts.live().filter(r=>r.by===id).length;
  $("tUsr").innerHTML=`<thead><tr><th>${esc(t("name"))}</th><th>${esc(t("role"))}</th><th>${esc(t("hall"))}</th><th class="n">${esc(t("sumE"))}</th><th></th></tr></thead><tbody>`+
   us.map(u=>`<tr><td dir="auto"><b>${esc(u.name)}</b>${u.active===false?` <span class="tag">${esc(t("disabled"))}</span>`:""}</td><td>${esc(t(u.role==="admin"?"rAdmin":"rUser"))}</td><td>${u.role==="admin"?esc(t("allH")):(u.halls||HALLS).map(h=>`<span class="tag">${esc(t(h))}</span>`).join("")}</td><td class="n">${cnt(u.id)}</td><td><button class="btn sm" data-ue="${esc(u.id)}">${ic("edit")}${esc(t("edit"))}</button> <button class="btn sm ${u.active===false?"":"d"}" data-ua="${esc(u.id)}">${esc(t(u.active===false?"enable":"disable"))}</button></td></tr>`).join("")+`</tbody>`}
 $("tUsr").onclick=e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.ue){const u=S.users.get(b.dataset.ue);if(!u)return;uEdit=u.id;$("uName").value=u.name;$("uPin").value="";$("uRole").value=u.role;drawUHalls(u.halls||HALLS);$("uKeep").classList.remove("hide");$("uName").scrollIntoView({behavior:"smooth",block:"center"})}
+ if(b.dataset.ue){const u=S.users.get(b.dataset.ue);if(!u)return;uEdit=u.id;$("uName").value=u.name;$("uPin").value="";$("uRole").value=u.role;$("uRep").checked=!!u.rep;drawUHalls(u.halls||HALLS);$("uKeep").classList.remove("hide");$("uName").scrollIntoView({behavior:"smooth",block:"center"})}
  if(b.dataset.ua){const u=S.users.get(b.dataset.ua);if(!u)return;const on=u.active===false;
   if(!on&&u.role==="admin"&&activeAdmins().length<=1)return flash(t("lastAdmin"),1);
   if(!S.users.put({...u,active:on}))return;renderUsers();fillFilters();push();if(me&&u.id===me.id&&!on)logout()}};
