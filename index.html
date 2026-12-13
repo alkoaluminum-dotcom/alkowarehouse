@@ -325,7 +325,7 @@ pinKeep:"ژمارا نهێنی ڤالا بهێلە دا یا کەڤن بمینی
 stLocal:"تەنێ ل سەر ڤی ئامیری پاشەکەفتە (بێ هەماهەنگی)",stOff:n=>"بێ ئینتەرنێت – ل سەر ڤی ئامیری پاشەکەفتە"+(n?` · ${n} چاڤەڕێی هەماهەنگیێ`:""),stSync:n=>`هەماهەنگکرن ${n}…`,stOk:"ب ئینتەرنێتە · ل گەل هەمیان هەماهەنگە"}};
 const DEF_LEN=6000;
 const HALLS=["DEPO","SEVK","PRESS","PAINTING"];
-const isDep=h=>isDep(h)||h==="SEVK";
+const isDep=h=>h==="DEPO"||h==="SEVK";
 const LANGS=[["ku","کوردی"],["ar","العربية"],["en","English"]];
 let lang="ku";try{lang=localStorage.getItem("wc_lang")||"ku"}catch(e){}
 if(!T[lang])lang="ku";
