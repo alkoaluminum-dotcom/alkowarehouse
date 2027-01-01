@@ -88,6 +88,7 @@ label.f{display:block;margin:0;font-weight:400}.fl{display:none;font-size:12px;f
  .gh{flex-wrap:wrap}.gh>div{flex:1 1 0}.gh .chev{order:2}.gh>.gb{order:3;flex:1 1 100%}.gh>.gb .btn{flex:1;min-height:44px}
  .rec{flex-wrap:wrap}.rec .i{flex-basis:calc(100% - 70px)}.rec .a{width:100%;justify-content:flex-end}.rec .a .btn{min-height:40px;min-width:80px}
 }
+.dt th,.dt td{padding:6px 5px;white-space:normal;word-break:normal;overflow-wrap:anywhere;font-size:12.5px}.dt th{line-height:1.25;vertical-align:bottom;font-size:12px;overflow-wrap:normal}.dt td.n{white-space:nowrap;overflow-wrap:normal}.dt td.f{min-width:112px}.dt .mu{display:block;font-size:11.5px}
 .xbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.xbtns .btn{min-height:48px}@media (max-width:640px){.xbtns{grid-template-columns:1fr}}
 .btn:disabled{opacity:.6;cursor:wait}
 tr.sub td{background:var(--hl);font-weight:600;border-bottom:2px solid var(--bd)}#tC td.cp img{width:84px;height:84px;border-radius:8px}#tC td{vertical-align:top}
@@ -211,6 +212,8 @@ hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
  <div style="margin:4px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label data-t="sortBy" style="margin:0;font-weight:600"></label><select id="xSort" style="width:auto;flex:1;min-width:200px"><option value="cage" data-t="sortCage"></option><option value="time" data-t="sortTime"></option></select></div>
  <div class="xbtns"><button class="btn p" id="xA" data-t="xA" data-ic="table"></button><button class="btn p" id="xB" data-t="xB" data-ic="cage"></button><button class="btn p" id="xP" data-t="xP" data-ic="file"></button><button class="btn" id="rXl" data-t="xlRep" data-ic="download"></button></div>
 </div>
+<div class="card"><h2 data-t="byDepo" data-ic="box"></h2><div id="dBody"></div>
+ <div class="xbtns"><button class="btn p" id="dX" data-t="xDepo" data-ic="table"></button><button class="btn p" id="dP" data-t="xDepoP" data-ic="file"></button></div></div>
 <div class="card"><h2 data-t="byHall" data-ic="factory"></h2><div class="tw"><table id="tH"></table></div></div>
 <div class="card"><h2 data-t="byUser" data-ic="users"></h2><div class="tw"><table id="tU"></table></div></div>
 <div class="card"><h2 data-t="byTerm" data-ic="box"></h2><div class="tw"><table id="tTh"></table></div></div>
@@ -220,6 +223,9 @@ hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
 </section>
 
 <section id="v-prop" class="hide">
+<div class="card"><h2 data-t="bkT" data-ic="download"></h2><p class="hint" data-t="bkHint"></p>
+ <div class="xbtns"><button class="btn p" id="bkDl" data-t="bkDl" data-ic="download"></button><button class="btn" id="bkUp" data-t="bkUp" data-ic="upload"></button></div>
+ <input type="file" id="bkF" accept=".json,application/json" class="hide"></div>
 <div class="card">
  <div class="bar"><h2 data-t="mats" data-ic="box" style="margin:0"></h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mTpl" data-t="tpl" data-ic="download"></button><button class="btn p" id="mImp" data-t="imp" data-ic="upload"></button><button class="btn d" id="mDelAll" data-t="delAllMats" data-ic="trash"></button><input type="file" id="mImpF" accept=".xlsx,.csv" class="hide"></div></div>
  <p class="hint" data-t="impHint"></p>
@@ -267,7 +273,7 @@ hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
 const D={"p":[],"l":[3000,3100,3500,4000,4200,4400,4500,5000,5100,5150,5200,5250,5410,5500,5800,6000,6100,6200,6300,6400,6450,6500,6600,6700,6750,6800,7000]};
 
 const T={
-en:{cageDel:"Delete cage",cageDelQ:c=>`Delete cage ${c} and all the materials in it?`,cageDeleted:"Cage deleted.",delAllMats:"Delete all materials",delAllQ:"Delete ALL materials from the list? Your counts stay. Then you can import your own Excel with the weights.",allDeleted:"All materials deleted.",impList:"Import from Excel",impListHint:"For Excel: write the names in the first column.",matsIn:"Materials in the cage (code × qty (length))",cageItems:"Cage contents",colorsT:"Colors (DEPO)",colorsHint:"These colors are offered when counting in DEPO.",lblsT:"Label types (DEPO)",lblsHint:"These label types are offered when counting in DEPO.",addOpt:"Add",optExists:"Already in the list.",optDelQ:"Remove from the list?",wOnly:w=>`Weight: ${w} kg/m`,noPic:"No picture for this cage",pdfH:["#","Code","Name","Qty","Length mm","kg/m","kg/piece","Total kg"],xA:"Excel – materials total (no cages)",xB:"Excel – by cage",xP:"PDF – cages with photos",needCage:"Please enter the cage number.",cont:"(continued)",page:"Page",working:"Preparing the file…",cageSum:"Cages summary",xlRep:"Excel – full report",cntD:(n,s,k)=>`${n} entries · ${s} profiles · ${k} kg`,wPiece:"Weight of one profile (kg)",newMD:"Add materials",saveAllD:"Save all",cagePic:"Cage picture (one picture for all materials in it)",editCage:"Edit cage",editCageT:c=>"Edit cage "+c,saveCage:"Save all changes",cageUpd:"Cage updated.",newM:"Add materials to the cage",addRow:"Add row",saveAll:"Save all to the cage",savedN:n=>`${n} materials saved.`,lenMm:"Length (mm)",lbl:"Label",saveD:"Save",newD:"Add material",yes:"Yes, delete",title:"Warehouse Count",loading:"Loading…",login:"Sign in",user:"User",pin:"PIN",enter:"Sign in",wrongPin:"Wrong PIN.",logout:"Sign out",
+en:{byDepo:"Kilogram count by Depo no.",noDno:"No depo no.",lenM:"Length (m)",pcKg:"Kg / profile",noRaw:"No kilogram-count entries.",xDepo:"Excel – kg by Depo no.",xDepoP:"PDF – kg by Depo no.",dSheet:"Summary",bkT:"Backup & restore data",bkHint:"Download a backup file with all the data (entries, materials, users, photos). If something goes wrong, restore everything from that file. Take the backup while online so the photos are included. Keep the file private – it contains the user accounts.",bkDl:"Download backup (all data)",bkUp:"Restore from a backup file",bkDone:n=>`Backup saved (${n} records).`,bkBad:"This file is not a valid backup.",bkAsk:(d,n)=>`Restore ${n} records from the backup made on ${d}? Everything in the file goes back to how it was then (even items deleted since). Entries added after the backup stay.`,bkYes:"Yes, restore",bkGo:"Yes, continue",bkWork:"Restoring…",bkOk:n=>`Restored ${n} records.`,bkFull:(a,b)=>`Memory is full – restored ${a} of ${b}. Connect to the internet and try again.`,bkOff:"Not connected to the shared database, so photos may be missing from the backup. Continue?",cageDel:"Delete cage",cageDelQ:c=>`Delete cage ${c} and all the materials in it?`,cageDeleted:"Cage deleted.",delAllMats:"Delete all materials",delAllQ:"Delete ALL materials from the list? Your counts stay. Then you can import your own Excel with the weights.",allDeleted:"All materials deleted.",impList:"Import from Excel",impListHint:"For Excel: write the names in the first column.",matsIn:"Materials in the cage (code × qty (length))",cageItems:"Cage contents",colorsT:"Colors (DEPO)",colorsHint:"These colors are offered when counting in DEPO.",lblsT:"Label types (DEPO)",lblsHint:"These label types are offered when counting in DEPO.",addOpt:"Add",optExists:"Already in the list.",optDelQ:"Remove from the list?",wOnly:w=>`Weight: ${w} kg/m`,noPic:"No picture for this cage",pdfH:["#","Code","Name","Qty","Length mm","kg/m","kg/piece","Total kg"],xA:"Excel – materials total (no cages)",xB:"Excel – by cage",xP:"PDF – cages with photos",needCage:"Please enter the cage number.",cont:"(continued)",page:"Page",working:"Preparing the file…",cageSum:"Cages summary",xlRep:"Excel – full report",cntD:(n,s,k)=>`${n} entries · ${s} profiles · ${k} kg`,wPiece:"Weight of one profile (kg)",newMD:"Add materials",saveAllD:"Save all",cagePic:"Cage picture (one picture for all materials in it)",editCage:"Edit cage",editCageT:c=>"Edit cage "+c,saveCage:"Save all changes",cageUpd:"Cage updated.",newM:"Add materials to the cage",addRow:"Add row",saveAll:"Save all to the cage",savedN:n=>`${n} materials saved.`,lenMm:"Length (mm)",lbl:"Label",saveD:"Save",newD:"Add material",yes:"Yes, delete",title:"Warehouse Count",loading:"Loading…",login:"Sign in",user:"User",pin:"PIN",enter:"Sign in",wrongPin:"Wrong PIN.",logout:"Sign out",
 setupT:"Create the admin account",setupHint:"First time: create the admin. The admin adds the users, chooses which halls each user can count, sees the reports and manages the materials.",name:"Name",pin2:"Repeat PIN",create:"Create",pinMis:"The PINs do not match.",
 tabEntry:"Count",tabRep:"Reports",tabProp:"Properties",tabLog:"History",
 hall:"Hall",DEPO:"DEPO",SEVK:"SEVKIYAT",SCRAP:"SCRAP (DAMAGED)",RAW:"KILOGRAM COUNT",mfT:"Section type",mfS:"Saj (sheet)",mfO:"Ordered as MF",mfP:"MF only → Painting hall",dno:"Depo no.",kgRaw:"Weight (kg)",rawTot:"Grand total",rawDet:"Entries (edit / delete)",noW:"no weight",PRESS:"PRESS",PAINTING:"PAINTING HALL",noHall:"No hall is opened for you. Ask the admin.",
@@ -290,7 +296,7 @@ role:"Role",rAdmin:"Admin",rUser:"User",uHalls:"Halls this user can count",kind:
 pinKeep:"Leave the PIN empty to keep the old one.",needName:"Please enter the name.",needPin:"The PIN must be at least 4 digits.",needHall:"Choose at least one hall.",userSaved:"User saved.",lastAdmin:"At least one active admin is needed.",nameTaken:"This name is already used.",
 stLocal:"Saved on this device only (no sync)",stOff:n=>"Offline – saved on this device"+(n?` · ${n} waiting to sync`:""),stSync:n=>`Syncing ${n}…`,stOk:"Online · synced with everyone"},
 
-ar:{cageDel:"حذف القفص",cageDelQ:c=>`حذف القفص ${c} وكل المواد فيه؟`,cageDeleted:"تم حذف القفص.",delAllMats:"حذف كل المواد",delAllQ:"حذف كل المواد من القائمة؟ تبقى إدخالات الجرد. بعدها يمكنك استيراد ملف Excel الخاص بك مع الأوزان.",allDeleted:"تم حذف كل المواد.",impList:"استيراد من Excel",impListHint:"في Excel: اكتب الأسماء في العمود الأول.",matsIn:"المواد في القفص (الكود × العدد (الطول))",cageItems:"محتويات الأقفاص",colorsT:"الألوان (DEPO)",colorsHint:"تظهر هذه الألوان عند الجرد في المستودع.",lblsT:"أنواع اللصقات (DEPO)",lblsHint:"تظهر أنواع اللصقات هذه عند الجرد في المستودع.",addOpt:"إضافة",optExists:"موجود في القائمة.",optDelQ:"إزالة من القائمة؟",wOnly:w=>`الوزن: ${w} كغ/م`,noPic:"لا توجد صورة لهذا القفص",pdfH:["#","الكود","الاسم","العدد","الطول مم","كغ/م","كغ/قطعة","المجموع كغ"],xA:"Excel – مجموع المواد (بدون أقفاص)",xB:"Excel – حسب القفص",xP:"PDF – الأقفاص مع الصور",needCage:"الرجاء إدخال رقم القفص.",cont:"(تتمة)",page:"صفحة",working:"جارٍ تجهيز الملف…",cageSum:"ملخص الأقفاص",xlRep:"Excel – التقرير الكامل",cntD:(n,s,k)=>`${n} إدخال · ${s} بروفيل · ${k} كغ`,wPiece:"وزن البروفيل الواحد (كغ)",newMD:"إضافة مواد",saveAllD:"حفظ الكل",cagePic:"صورة القفص (صورة واحدة لكل المواد فيه)",editCage:"تعديل القفص",editCageT:c=>"تعديل القفص "+c,saveCage:"حفظ كل التعديلات",cageUpd:"تم تحديث القفص.",newM:"إضافة مواد إلى القفص",addRow:"سطر آخر",saveAll:"حفظ الكل في القفص",savedN:n=>`تم حفظ ${n} مادة.`,lenMm:"الطول (مم)",lbl:"اللصقة",saveD:"حفظ",newD:"إضافة مادة",yes:"نعم، احذف",title:"جرد المستودع",loading:"جارٍ التحميل…",login:"تسجيل الدخول",user:"المستخدم",pin:"الرمز السري (PIN)",enter:"دخول",wrongPin:"الرمز السري خطأ.",logout:"خروج",
+ar:{byDepo:"جرد الكيلوكرامات حسب رقم المستودع",noDno:"بدون رقم مستودع",lenM:"الطول (م)",pcKg:"كغ / بروفيل",noRaw:"لا توجد إدخالات جرد كيلوكرامات.",xDepo:"Excel – الكيلوات حسب رقم المستودع",xDepoP:"PDF – الكيلوات حسب رقم المستودع",dSheet:"الملخص",bkT:"نسخة احتياطية واستعادة البيانات",bkHint:"تنزيل ملف نسخة احتياطية فيه كل البيانات (الإدخالات والمواد والمستخدمين والصور). عند حدوث أي مشكلة تُستعاد البيانات من نفس الملف. يُفضّل أخذ النسخة والإنترنت متصل حتى تُحفظ الصور. يُرجى إبقاء الملف خاصًا لأنه يحتوي حسابات المستخدمين.",bkDl:"تنزيل نسخة احتياطية (كل البيانات)",bkUp:"استعادة من ملف نسخة احتياطية",bkDone:n=>`تم حفظ النسخة الاحتياطية (${n} سجل).`,bkBad:"هذا الملف ليس نسخة احتياطية صالحة.",bkAsk:(d,n)=>`استعادة ${n} سجل من النسخة المأخوذة بتاريخ ${d}؟ سيعود كل ما في الملف إلى حالته وقتها (حتى المحذوف لاحقًا). ما أُضيف بعد النسخة يبقى كما هو.`,bkYes:"نعم، استعد",bkGo:"نعم، تابع",bkWork:"جارٍ الاستعادة…",bkOk:n=>`تمت استعادة ${n} سجل.`,bkFull:(a,b)=>`الذاكرة ممتلئة – تمت استعادة ${a} من ${b}. اتصل بالإنترنت وأعد المحاولة.`,bkOff:"غير متصل بقاعدة البيانات المشتركة، لذلك قد تنقص الصور من النسخة. هل تتابع؟",cageDel:"حذف القفص",cageDelQ:c=>`حذف القفص ${c} وكل المواد فيه؟`,cageDeleted:"تم حذف القفص.",delAllMats:"حذف كل المواد",delAllQ:"حذف كل المواد من القائمة؟ تبقى إدخالات الجرد. بعدها يمكنك استيراد ملف Excel الخاص بك مع الأوزان.",allDeleted:"تم حذف كل المواد.",impList:"استيراد من Excel",impListHint:"في Excel: اكتب الأسماء في العمود الأول.",matsIn:"المواد في القفص (الكود × العدد (الطول))",cageItems:"محتويات الأقفاص",colorsT:"الألوان (DEPO)",colorsHint:"تظهر هذه الألوان عند الجرد في المستودع.",lblsT:"أنواع اللصقات (DEPO)",lblsHint:"تظهر أنواع اللصقات هذه عند الجرد في المستودع.",addOpt:"إضافة",optExists:"موجود في القائمة.",optDelQ:"إزالة من القائمة؟",wOnly:w=>`الوزن: ${w} كغ/م`,noPic:"لا توجد صورة لهذا القفص",pdfH:["#","الكود","الاسم","العدد","الطول مم","كغ/م","كغ/قطعة","المجموع كغ"],xA:"Excel – مجموع المواد (بدون أقفاص)",xB:"Excel – حسب القفص",xP:"PDF – الأقفاص مع الصور",needCage:"الرجاء إدخال رقم القفص.",cont:"(تتمة)",page:"صفحة",working:"جارٍ تجهيز الملف…",cageSum:"ملخص الأقفاص",xlRep:"Excel – التقرير الكامل",cntD:(n,s,k)=>`${n} إدخال · ${s} بروفيل · ${k} كغ`,wPiece:"وزن البروفيل الواحد (كغ)",newMD:"إضافة مواد",saveAllD:"حفظ الكل",cagePic:"صورة القفص (صورة واحدة لكل المواد فيه)",editCage:"تعديل القفص",editCageT:c=>"تعديل القفص "+c,saveCage:"حفظ كل التعديلات",cageUpd:"تم تحديث القفص.",newM:"إضافة مواد إلى القفص",addRow:"سطر آخر",saveAll:"حفظ الكل في القفص",savedN:n=>`تم حفظ ${n} مادة.`,lenMm:"الطول (مم)",lbl:"اللصقة",saveD:"حفظ",newD:"إضافة مادة",yes:"نعم، احذف",title:"جرد المستودع",loading:"جارٍ التحميل…",login:"تسجيل الدخول",user:"المستخدم",pin:"الرمز السري (PIN)",enter:"دخول",wrongPin:"الرمز السري خطأ.",logout:"خروج",
 setupT:"إنشاء حساب المدير",setupHint:"أول مرة: أنشئ حساب المدير. المدير يضيف المستخدمين ويحدد القاعات لكل مستخدم ويرى التقارير ويدير المواد.",name:"الاسم",pin2:"أعد الرمز السري",create:"إنشاء",pinMis:"الرمزان غير متطابقين.",
 tabEntry:"الجرد",tabRep:"التقارير",tabProp:"الخصائص",tabLog:"السجل",
 hall:"القاعة",DEPO:"المستودع (DEPO)",SEVK:"الشحن (SEVKIYAT)",SCRAP:"التالف (SCRAP)",RAW:"جرد الكيلوكرامات",mfT:"نوع المقطع",mfS:"صاج",mfO:"طلبيته MF أصلاً",mfP:"MF فقط ← يروح لقاعة الصبغ",dno:"رقم المستودع",kgRaw:"الوزن (كغم)",rawTot:"المجموع الكلي",rawDet:"السجلات (تعديل / حذف)",noW:"لا يوجد وزن",PRESS:"المكبس (PRESS)",PAINTING:"قاعة الصبغ (PAINTING)",noHall:"لا توجد قاعة مفتوحة لك. راجع المدير.",
@@ -313,7 +319,7 @@ role:"الصلاحية",rAdmin:"مدير",rUser:"مستخدم",uHalls:"القا�
 pinKeep:"اترك الرمز فارغاً للإبقاء على القديم.",needName:"الرجاء إدخال الاسم.",needPin:"الرمز يجب أن يكون 4 أرقام على الأقل.",needHall:"اختر قاعة واحدة على الأقل.",userSaved:"تم حفظ المستخدم.",lastAdmin:"يجب وجود مدير فعّال واحد على الأقل.",nameTaken:"هذا الاسم مستخدم مسبقاً.",
 stLocal:"محفوظ على هذا الجهاز فقط (بدون مزامنة)",stOff:n=>"بدون إنترنت – محفوظ على هذا الجهاز"+(n?` · ${n} بانتظار المزامنة`:""),stSync:n=>`جارٍ مزامنة ${n}…`,stOk:"متصل · متزامن مع الجميع"},
 
-ku:{cageDel:"ژێبرنا قەفەسێ",cageDelQ:c=>`قەفەسا ${c} و هەمی ماددەیێن تێدا بهێنە ژێبرن؟`,cageDeleted:"قەفەس هاتە ژێبرن.",delAllMats:"ژێبرنا هەمی ماددەیان",delAllQ:"هەمی ماددە ژ لیستێ بهێنە ژێبرن؟ تۆمارێن جەردێ دمینن. پاشان دشێی Excelـا خۆ ب کێشان ڤە هاوردە بکەی.",allDeleted:"هەمی ماددە هاتنە ژێبرن.",impList:"هاوردەکرن ژ Excel",impListHint:"بۆ Excel: ناڤان د ستوینا ئێکێ دا بنڤیسە.",matsIn:"ماددەیێن د قەفەسێ دا (کۆد × عەدەد (درێژاهی))",cageItems:"ناڤەرۆکا قەفەسان",colorsT:"رەنگ (DEPO)",colorsHint:"ئەڤ رەنگە دەمێ جەردا کۆگەهێ (DEPO) دیار دبن.",lblsT:"جۆرێن لەسقێ (DEPO)",lblsHint:"ئەڤ جۆرێن لەسقێ دەمێ جەردا کۆگەهێ (DEPO) دیار دبن.",addOpt:"زێدەکرن",optExists:"بەری نوکە د لیستێ دا هەیە.",optDelQ:"ژ لیستێ بهێتە لابرن؟",wOnly:w=>`کێش: ${w} کگم/م`,noPic:"وێنە بۆ ڤێ قەفەسێ نینە",pdfH:["#","کۆد","ناڤ","عەدەد","درێژاهی مم","کگم/م","کگم/دانە","کۆ کگم"],xA:"Excel – کۆما ماددەیان (بێ قەفەس)",xB:"Excel – ل دویف قەفەسێ",xP:"PDF – قەفەس ب وێنەیان",needCage:"تکایە ژمارا قەفەسێ بنڤیسە.",cont:"(بەردەوام)",page:"لاپەڕە",working:"پەل ئامادە دبیت…",cageSum:"کورتیا قەفەسان",xlRep:"Excel – راپۆرتا تەمام",cntD:(n,s,k)=>`${n} تۆمار · ${s} پرۆفایل · ${k} کگم`,wPiece:"کێشا ئێک پرۆفایلی (کگم)",newMD:"زێدەکرنا ماددەیان",saveAllD:"پاشەکەفتکرنا هەمیان",cagePic:"وێنەیێ قەفەسێ (ئێک وێنە بۆ هەمی ماددەیێن تێدا)",editCage:"دەستکاریکرنا قەفەسێ",editCageT:c=>"دەستکاریکرنا قەفەسا "+c,saveCage:"پاشەکەفتکرنا هەمی گوهۆڕینان",cageUpd:"قەفەس هاتە نووکرن.",newM:"زێدەکرنا ماددەیان بۆ قەفەسێ",addRow:"رێزەکا دی",saveAll:"پاشەکەفتکرنا هەمیان د قەفەسێ دا",savedN:n=>`${n} ماددە هاتنە پاشەکەفتکرن.`,lenMm:"درێژاهی (مم)",lbl:"لەسقە (Label)",saveD:"پاشەکەفتکرن",newD:"زێدەکرنا ماددەی",yes:"بەلێ، ژێببە",title:"جەردا کۆگەهێ",loading:"بار دبیت…",login:"چوونەژوور",user:"بکارهێنەر",pin:"ژمارا نهێنی (PIN)",enter:"چوونەژوور",wrongPin:"ژمارا نهێنی یا خەلەتە.",logout:"دەرکەفتن",
+ku:{byDepo:"جەردا کیلۆگرامان ل دویف ژمارا دیپۆ",noDno:"بێ ژمارا دیپۆ",lenM:"درێژاهی (م)",pcKg:"کگم / پرۆفایل",noRaw:"هێشتا چ تۆمارێن جەردا کیلۆگرامان نینن.",xDepo:"Excel – کیلۆ ل دویف ژمارا دیپۆ",xDepoP:"PDF – کیلۆ ل دویف ژمارا دیپۆ",dSheet:"پوختە",bkT:"باکئەپ و ڤەگەڕاندنا داتایان",bkHint:"فایلەکێ باکئەپێ دابگرە یێ هەمی داتا تێدا (تۆمار، ماددە، بکارهێنەر، وێنە). ئەگەر کێشەیەک چێبوو، ژ هەمان فایلێ هەمی تشتان ڤەگەڕینە. باکئەپێ ل دەمێ ئینتەرنێت هەی بگرە دا وێنە ژی تێدا بن. فایلێ ب نهێنی بهێلە چونکی هەژمارێن بکارهێنەران تێدانە.",bkDl:"داگرتنا باکئەپێ (هەمی داتا)",bkUp:"ڤەگەڕاندن ژ فایلا باکئەپێ",bkDone:n=>`باکئەپ هاتە پاشەکەفتکرن (${n} تۆمار).`,bkBad:"ئەڤ فایلە باکئەپەکا دروست نینە.",bkAsk:(d,n)=>`${n} تۆمار ژ باکئەپا ${d} بهێنە ڤەگەڕاندن؟ هەمی تشتێن د فایلێ دا دێ وەک وی دەمی ڤەگەڕن (ئەوێن پاشی هاتینە ژێبرن ژی). ئەوێن پشتی باکئەپێ هاتینە زێدەکرن دمینن.`,bkYes:"بەلێ، ڤەگەڕینە",bkGo:"بەلێ، بەردەوام بە",bkWork:"ڤەگەڕاندن بەردەوامە…",bkOk:n=>`${n} تۆمار هاتنە ڤەگەڕاندن.`,bkFull:(a,b)=>`بیرگە پڕ بوو – ${a} ژ ${b} هاتنە ڤەگەڕاندن. ب ئینتەرنێتێ ڤە ببەستە و دووبارە هەول بدە.`,bkOff:"ب بنکەدانا هەڤبەش ڤە نەگرێدایی، ژ بەر هندێ دبیت وێنە ل باکئەپێ کێم بن. بەردەوام بم؟",cageDel:"ژێبرنا قەفەسێ",cageDelQ:c=>`قەفەسا ${c} و هەمی ماددەیێن تێدا بهێنە ژێبرن؟`,cageDeleted:"قەفەس هاتە ژێبرن.",delAllMats:"ژێبرنا هەمی ماددەیان",delAllQ:"هەمی ماددە ژ لیستێ بهێنە ژێبرن؟ تۆمارێن جەردێ دمینن. پاشان دشێی Excelـا خۆ ب کێشان ڤە هاوردە بکەی.",allDeleted:"هەمی ماددە هاتنە ژێبرن.",impList:"هاوردەکرن ژ Excel",impListHint:"بۆ Excel: ناڤان د ستوینا ئێکێ دا بنڤیسە.",matsIn:"ماددەیێن د قەفەسێ دا (کۆد × عەدەد (درێژاهی))",cageItems:"ناڤەرۆکا قەفەسان",colorsT:"رەنگ (DEPO)",colorsHint:"ئەڤ رەنگە دەمێ جەردا کۆگەهێ (DEPO) دیار دبن.",lblsT:"جۆرێن لەسقێ (DEPO)",lblsHint:"ئەڤ جۆرێن لەسقێ دەمێ جەردا کۆگەهێ (DEPO) دیار دبن.",addOpt:"زێدەکرن",optExists:"بەری نوکە د لیستێ دا هەیە.",optDelQ:"ژ لیستێ بهێتە لابرن؟",wOnly:w=>`کێش: ${w} کگم/م`,noPic:"وێنە بۆ ڤێ قەفەسێ نینە",pdfH:["#","کۆد","ناڤ","عەدەد","درێژاهی مم","کگم/م","کگم/دانە","کۆ کگم"],xA:"Excel – کۆما ماددەیان (بێ قەفەس)",xB:"Excel – ل دویف قەفەسێ",xP:"PDF – قەفەس ب وێنەیان",needCage:"تکایە ژمارا قەفەسێ بنڤیسە.",cont:"(بەردەوام)",page:"لاپەڕە",working:"پەل ئامادە دبیت…",cageSum:"کورتیا قەفەسان",xlRep:"Excel – راپۆرتا تەمام",cntD:(n,s,k)=>`${n} تۆمار · ${s} پرۆفایل · ${k} کگم`,wPiece:"کێشا ئێک پرۆفایلی (کگم)",newMD:"زێدەکرنا ماددەیان",saveAllD:"پاشەکەفتکرنا هەمیان",cagePic:"وێنەیێ قەفەسێ (ئێک وێنە بۆ هەمی ماددەیێن تێدا)",editCage:"دەستکاریکرنا قەفەسێ",editCageT:c=>"دەستکاریکرنا قەفەسا "+c,saveCage:"پاشەکەفتکرنا هەمی گوهۆڕینان",cageUpd:"قەفەس هاتە نووکرن.",newM:"زێدەکرنا ماددەیان بۆ قەفەسێ",addRow:"رێزەکا دی",saveAll:"پاشەکەفتکرنا هەمیان د قەفەسێ دا",savedN:n=>`${n} ماددە هاتنە پاشەکەفتکرن.`,lenMm:"درێژاهی (مم)",lbl:"لەسقە (Label)",saveD:"پاشەکەفتکرن",newD:"زێدەکرنا ماددەی",yes:"بەلێ، ژێببە",title:"جەردا کۆگەهێ",loading:"بار دبیت…",login:"چوونەژوور",user:"بکارهێنەر",pin:"ژمارا نهێنی (PIN)",enter:"چوونەژوور",wrongPin:"ژمارا نهێنی یا خەلەتە.",logout:"دەرکەفتن",
 setupT:"دروستکرنا هەژمارا ئەدمینی",setupHint:"جارا ئێکێ: هەژمارا ئەدمینی دروست بکە. ئەدمین بکارهێنەران زێدە دکەت، هۆڵا هەر ئێکی دیار دکەت، راپۆرتان دبینیت و ماددەیان رێکدئێخیت.",name:"ناڤ",pin2:"ژمارا نهێنی دووبارە بکە",create:"دروست بکە",pinMis:"هەردوو ژمارێن نهێنی وەکی ئێک نینن.",
 tabEntry:"جەرد",tabRep:"راپۆرت",tabProp:"تایبەتمەندی",tabLog:"تۆمارا گوهۆڕینان",
 hall:"هۆڵ",DEPO:"کۆگەه (DEPO)",SEVK:"ناردن (SEVKIYAT)",SCRAP:"تالف (SCRAP)",RAW:"جەردا کیلۆگرامان",mfT:"جۆرێ مقطع",mfS:"ساج",mfO:"ئۆردەرا وی ژ بنەرەت MF بوو",mfP:"MF تنێ ← دچیتە هۆلا سەبغێ",dno:"ژمارا دیپۆ",kgRaw:"کێش (کگم)",rawTot:"کۆمێ گشتی",rawDet:"تۆمار (دەستکاری / ژێبرن)",noW:"کێش نینە",PRESS:"پرێس (PRESS)",PAINTING:"هۆڵا بۆیاخێ (PAINTING)",noHall:"چ هۆڵ بۆ تە نەهاتینە ڤەکرن. پسیارا ئەدمینی بکە.",
@@ -372,7 +378,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const now=()=>new Date().toISOString();
 const dt=s=>s?new Date(s).toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"}):"";
 const imgOk=s=>typeof s==="string"&&s.startsWith("data:image/");
-function ask(m){return new Promise(res=>{const o=$("dlg");$("dlgT").textContent=m;$("dlgY").textContent=t("yes");$("dlgN").textContent=t("cancel");o.classList.remove("hide");
+function ask(m,y){return new Promise(res=>{const o=$("dlg");$("dlgT").textContent=m;$("dlgY").textContent=y||t("yes");$("dlgN").textContent=t("cancel");o.classList.remove("hide");
  const done=v=>{o.classList.add("hide");$("dlgY").onclick=$("dlgN").onclick=null;res(v)};$("dlgY").onclick=()=>done(true);$("dlgN").onclick=()=>done(false);$("dlgY").focus()})}
 function flash(m,e){const x=$("msg");x.textContent=m;x.className="msg"+(e?" e":"");clearTimeout(flash.t);flash.t=setTimeout(()=>x.className="msg hide",3500)}
 const cuse=n=>{try{return(window.claude&&window.claude.use)?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
@@ -599,7 +605,7 @@ function rawRecs(){if(!me||hall!=="RAW")return;const all=isAdm()&&$("scope").val
  let a=S.counts.live().filter(r=>r.hall==="RAW"&&(all||r.by===me.id));if(q)a=a.filter(r=>[r.code,r.name].some(v=>String(v||"").toLowerCase().includes(q)));
  const M=new Map();a.forEach(r=>{const x=M.get(r.code)||{code:r.code,name:r.name||"",n:0,kg:0,has:false};x.n+=+r.num||0;x.kg+=kgOf(r);if(wOf(r))x.has=true;M.set(r.code,x)});
  const L=[...M.values()].sort((x,y)=>y.kg-x.kg);
- $("recs").innerHTML=a.length?rawTable(L)+`<details class="grp" style="margin-top:10px"><summary class="gh">${esc(t("rawDet"))}</summary>${recHtml(a)}</details>`:$("recs").innerHTML}
+ $("recs").innerHTML=a.length?rawTable(L)+`<details class="grp" style="margin-top:10px"><summary class="gh">${esc(t("byDepo"))}</summary>${depoHtml(depoGroups(a))}</details><details class="grp" style="margin-top:10px"><summary class="gh">${esc(t("rawDet"))}</summary>${recHtml(a)}</details>`:$("recs").innerHTML}
 function rawTpl(){return'<div class="combo"><span class="fl" data-k="product"></span><input class="mp" dir="auto" autocomplete="off"><div class="list hide"></div></div><label class="f"><span class="fl" data-k="num"></span><input class="mn" type="number" inputmode="numeric" min="0"></label><label class="f"><span class="fl" data-k="lenMm"></span><input class="ml" type="number" inputmode="numeric" min="0" list="lens"></label><label class="f"><span class="fl" data-k="dno"></span><select class="mdn"><option value=""></option><option>2</option><option>3</option><option>8</option><option>بنكنة</option></select></label><label class="f"><span class="fl" data-k="mfT"></span><select class="mmf"><option value=""></option><option value="o"></option><option value="p"></option><option value="s"></option></select></label>'+`<button type="button" class="btn sm d mx" aria-label="✕">${ic("x")}</button>`}
 function addRow(){const dep=isDep(hall)&&hall!=="RAW";const el=document.createElement("div");el.className="mrow"+(dep?" dep":"")+(hall==="SEVK"?" sev":"")+(hall==="RAW"?" raw":"");el._photo="";
  el.innerHTML=hall==="SEVK"?sevTpl():hall==="RAW"?rawTpl():`<div class="combo"><span class="fl" data-k="product"></span><input class="mp" dir="auto" autocomplete="off"><div class="list hide"></div></div><label class="f"><span class="fl" data-k="num"></span><input class="mn" type="number" inputmode="numeric" min="0"></label><label class="f"><span class="fl" data-k="lenMm"></span><input class="ml" type="number" inputmode="numeric" min="0" list="lens"></label>`+
@@ -720,7 +726,7 @@ function renderRep(){if(!canRep()||view!=="rep")return;const rows=repRows(),T0=t
   `<tr class="tot"><td colspan="4">${esc(t("total"))}</td><td class="n">${fmt(T0.p,0)}</td><td class="n">${fmt(T0.mt)}</td><td class="n">${fmt(T0.kg)}</td></tr></tbody>`;
  const lim=rows.slice().reverse().slice(0,300);$("dCnt").textContent=rows.length>300?t("dShown",300,rows.length):"";
  table("tD",[t("pic"),t("time"),t("user"),t("hallC"),t("cage"),t("lbl"),t("code"),t("pname"),t("color"),t("wo"),t("kTerm"),t("num"),t("len"),t("wt"),t("wPiece"),t("sumK"),t("editedBy")],
-  lim.map(r=>[{raw:recPhoto(r)?`<img src="${recPhoto(r)}" alt="">`:""},dt(r.time),nameOf(r.by),t(r.hall),cageOf(r),lblOf(r),r.code,r.name||"",r.color||"",r.wo||"",termTxt(r),r.num,r.len,wOf(r)?fmt(wOf(r),3):t("noW"),wOf(r)?fmt(pieceKg(r),3):"",wOf(r)?fmt(kgOf(r)):"",r.edTime?nameOf(r.edBy)+" "+dt(r.edTime):""]),[11,12,13,14,15])}
+  lim.map(r=>[{raw:recPhoto(r)?`<img src="${recPhoto(r)}" alt="">`:""},dt(r.time),nameOf(r.by),t(r.hall),cageOf(r),lblOf(r),r.code,r.name||"",r.color||"",r.wo||"",termTxt(r),r.num,r.len,wOf(r)?fmt(wOf(r),3):t("noW"),wOf(r)?fmt(pieceKg(r),3):"",wOf(r)?fmt(kgOf(r)):"",r.edTime?nameOf(r.edBy)+" "+dt(r.edTime):""]),[11,12,13,14,15]);renderDepo()}
 ["fH","fU","fF","fT","fQ","fM"].forEach(i=>$(i).addEventListener(i==="fQ"?"input":"change",renderRep));
 
 // ---------- downloads & excel ----------
@@ -854,6 +860,70 @@ $("xP").onclick=async e=>{const b=e.currentTarget;const rows=repRows();const G=c
  if(!G.length)return flash(t("noEx"),1);
  busy(b,1);try{const pages=await cagePages(G);await saveFile("cages_"+dayOf(now())+".pdf",makePdf(pages))}catch(err){console.error(err);flash(t("exFail"),1)}busy(b,0)};
 
+// ---------- RAW: kilogram count by Depo no. (screen + Excel + PDF) ----------
+const DEPO_ORDER=["2","3","8","بنكنة"];
+const depoKey=r=>String(r.dn??"").trim();
+function depoRows(){const u=isAdm()?$("fU").value:(me?me.id:"-"),f=$("fF").value,to=$("fT").value,q=$("fQ").value.trim().toLowerCase();
+ return S.counts.live().filter(r=>r.hall==="RAW"&&(!u||r.by===u)&&(!f||dayOf(r.time)>=f)&&(!to||dayOf(r.time)<=to)&&(!q||[r.code,r.name].some(x=>String(x||"").toLowerCase().includes(q))))}
+function depoGroups(rows){const D=new Map();
+ agg(rows,r=>depoKey(r)+"\u0001"+r.code+"\u0001"+(+r.len||0)).forEach(g=>{const f=g.first,k=depoKey(f);
+  let d=D.get(k);if(!d){d={k,label:k||t("noDno"),M:new Map(),p:0,mt:0,kg:0};D.set(k,d)}
+  let ty=d.M.get(f.code);if(!ty){ty={code:f.code,name:f.name||(matOf(f.code)||{}).name||"",L:[],p:0,mt:0,kg:0};d.M.set(f.code,ty)}
+  const w=wOf(f);ty.L.push({len:+f.len||0,p:g.p,mt:g.mt,kg:g.kg,w,pk:w?pieceKg(f):0});
+  ty.p+=g.p;ty.mt+=g.mt;ty.kg+=g.kg;d.p+=g.p;d.mt+=g.mt;d.kg+=g.kg});
+ const rank=k=>k===""?1e9:DEPO_ORDER.includes(k)?DEPO_ORDER.indexOf(k):1e3;
+ return[...D.values()].sort((a,b)=>rank(a.k)-rank(b.k)||String(a.k).localeCompare(String(b.k),undefined,{numeric:true}))
+  .map(d=>({...d,types:[...d.M.values()].map(ty=>({...ty,L:ty.L.sort((a,b)=>a.len-b.len)})).sort((a,b)=>b.kg-a.kg||String(a.code).localeCompare(String(b.code),undefined,{numeric:true}))}))}
+const depoTot=G=>({p:G.reduce((a,d)=>a+d.p,0),mt:G.reduce((a,d)=>a+d.mt,0),kg:G.reduce((a,d)=>a+d.kg,0),n:new Set(G.flatMap(d=>d.types.map(x=>x.code))).size});
+const depoNm=ty=>ty.name&&ty.name!==ty.code?ty.code+" — "+ty.name:ty.code;
+function depoHtml(G){const th=(a,n)=>`<th class="${n?"n":""}">${esc(a)}</th>`,TT=depoTot(G);
+ const sum=`<div class="tw dt"><table><thead><tr>${th(t("dno"))}${th(t("nMat"),1)}${th(t("sumP"),1)}${th(t("sumM"),1)}${th(t("kgRaw"),1)}</tr></thead><tbody>`
+  +G.map(d=>`<tr><td dir="auto"><b>${esc(d.label)}</b></td><td class="n">${d.types.length}</td><td class="n">${fmt(d.p,0)}</td><td class="n">${fmt(d.mt)}</td><td class="n">${fmt(d.kg)}</td></tr>`).join("")
+  +`<tr class="tot"><td>${esc(t("rawTot"))}</td><td class="n">${TT.n}</td><td class="n">${fmt(TT.p,0)}</td><td class="n">${fmt(TT.mt)}</td><td class="n">${fmt(TT.kg)}</td></tr></tbody></table></div>`;
+ const blk=d=>`<details class="grp" open><summary class="gh"><div><b>${esc(t("dno"))}: ${esc(d.label)}</b><br><span class="mu">${d.types.length} ${esc(t("items"))} · ${fmt(d.p,0)} ${esc(t("sumP"))} · ${fmt(d.mt)} ${esc(t("m"))} · ${fmt(d.kg)} ${esc(t("kg"))}</span></div><span class="chev">${ic("chev")}</span></summary>`
+  +`<div class="tw dt"><table><thead><tr>${th(t("product"))}${th(t("sumP"),1)}${th(t("sumM"),1)}${th(t("pcKg"),1)}${th(t("kgRaw"),1)}</tr></thead><tbody>`
+  +d.types.map(ty=>ty.L.map((x,i)=>`<tr><td class="f" dir="auto">${esc(i?ty.code:depoNm(ty))}<span class="mu">${fmt(x.len/1000,3)} ${esc(t("m"))}</span></td><td class="n">${fmt(x.p,0)}</td><td class="n">${fmt(x.mt)}</td><td class="n">${x.w?fmt(x.pk,3):"—"}</td><td class="n">${x.w?fmt(x.kg):esc(t("noW"))}</td></tr>`).join("")
+   +(ty.L.length>1?`<tr class="sub"><td>${esc(t("total"))} ${esc(ty.code)}</td><td class="n">${fmt(ty.p,0)}</td><td class="n">${fmt(ty.mt)}</td><td></td><td class="n">${fmt(ty.kg)}</td></tr>`:"")).join("")
+  +`<tr class="tot"><td>${esc(t("total"))} · ${esc(d.label)}</td><td class="n">${fmt(d.p,0)}</td><td class="n">${fmt(d.mt)}</td><td></td><td class="n">${fmt(d.kg)}</td></tr></tbody></table></div></details>`;
+ return sum+G.map(blk).join("")}
+function renderDepo(){if(!$("dBody"))return;const rows=depoRows();$("dBody").innerHTML=rows.length?depoHtml(depoGroups(rows)):`<div class="hint">${esc(t("noRaw"))}</div>`;$("dX").disabled=$("dP").disabled=!rows.length}
+const depoSheetName=d=>d.k?(/^\d+$/.test(d.k)?t("dno")+" "+d.k:d.k):t("noDno");
+$("dX").onclick=async e=>{const b=e.currentTarget;if(typeof ExcelJS==="undefined")return flash(t("libFail"),1);const rows=depoRows();if(!rows.length)return flash(t("noEx"),1);
+ busy(b,1);try{const wb=new ExcelJS.Workbook(),rtl=lang!=="en",G=depoGroups(rows);
+  tableSheet(wb,t("dSheet"),[[t("dno"),22],[t("nMat"),11],[t("sumP"),12],[t("sumM"),12],[t("kgRaw"),14]],G.map(d=>[d.label,d.types.length,d.p,r2(d.mt),r2(d.kg)]),rtl,[2,3,4]);
+  G.forEach(d=>tableSheet(wb,depoSheetName(d),[[t("code"),12],[t("pname"),30],[t("lenM"),11],[t("sumP"),12],[t("sumM"),12],[t("pcKg"),14],[t("kgRaw"),14]],
+   d.types.flatMap(ty=>ty.L.map(x=>[ty.code,ty.name,r3(x.len/1000),x.p,r2(x.mt),x.w?r3(x.pk):"",x.w?r2(x.kg):""])),rtl,[3,4,6]));
+  await xlsxOut(wb,"kg_by_depo")}catch(err){console.error(err);flash(t("exFail"),1)}busy(b,0)};
+function depoPages(G){const W=1240,H=1754,M=70,TW=W-2*M,RH=48,rtl=lang!=="en",F='system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif',pages=[];
+ let c,x,y,pageNo=0;
+ const newPage=()=>{c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.direction=rtl?"rtl":"ltr";x.textBaseline="middle";pageNo++;y=M};
+ const finish=()=>{x.fillStyle="#6a7384";x.font=`22px ${F}`;x.textAlign="center";x.fillText(`${t("page")} ${pageNo}`,W/2,H-40);
+  const d=atob(c.toDataURL("image/jpeg",.85).split(",")[1]);const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);pages.push({jpeg:u,w:W,h:H})};
+ const fit=(s,w)=>{s=String(s??"");if(x.measureText(s).width<=w)return s;while(s.length&&x.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…"};
+ const al=rtl?"right":"left",tx=rtl?W-M:M;
+ const colX=(cols,i)=>{let o=0;for(let k=0;k<i;k++)o+=cols[k][1];const cw=cols[i][1]*TW,l=M+o*TW;return rtl?[W-l-cw,cw]:[l,cw]};
+ const cell=(cols,i,txt,yy,bold)=>{const[l,cw]=colX(cols,i);x.font=`${bold?"700 ":""}24px ${F}`;x.fillStyle="#1b2330";
+  if(cols[i][2]==="c"){x.textAlign="center";x.fillText(fit(txt,cw-12),l+cw/2,yy)}else{x.textAlign=al;x.fillText(fit(txt,cw-16),rtl?l+cw-8:l+8,yy)}};
+ const thead=cols=>{x.fillStyle="#e8f0fe";x.fillRect(M,y,TW,50);cols.forEach((cl,i)=>{const[l,cw]=colX(cols,i);x.font=`700 20px ${F}`;x.fillStyle="#1b2330";x.textAlign="center";x.fillText(fit(cl[0],cw-8),l+cw/2,y+25)});y+=50};
+ const line=(cols,vals,o={})=>{if(o.fill){x.fillStyle=o.fill;x.fillRect(M,y,TW,RH)}else if(o.zebra){x.fillStyle="#f7f8fa";x.fillRect(M,y,TW,RH)}
+  vals.forEach((v,i)=>{if(v!=="")cell(cols,i,v,y+RH/2,o.bold)});x.fillStyle="#d9dde5";x.fillRect(M,y+RH-1,TW,1);y+=RH};
+ const DC=[[t("product"),.32,"s"],[t("lenM"),.12,"c"],[t("sumP"),.11,"c"],[t("sumM"),.12,"c"],[t("pcKg"),.14,"c"],[t("kgRaw"),.19,"c"]];
+ const SC=[[t("dno"),.30,"s"],[t("nMat"),.14,"c"],[t("sumP"),.18,"c"],[t("sumM"),.18,"c"],[t("kgRaw"),.20,"c"]];
+ const depoHead=(d,cont)=>{x.fillStyle="#1f5fd1";x.fillRect(M,y,TW,56);x.fillStyle="#fff";x.font=`700 30px ${F}`;x.textAlign=al;x.fillText(`${t("dno")}: ${d.label}${cont?" "+t("cont"):""}`,rtl?W-M-16:M+16,y+28);y+=56};
+ const TT=depoTot(G);newPage();
+ x.textAlign=al;x.fillStyle="#1b2330";x.font=`700 46px ${F}`;x.fillText(t("byDepo"),tx,y+30);x.font=`26px ${F}`;x.fillStyle="#6a7384";x.direction="ltr";x.fillText(dt(now()),tx,y+84);x.direction=rtl?"rtl":"ltr";x.fillStyle="#1f5fd1";x.fillRect(M,y+112,TW,4);y+=140;
+ thead(SC);G.forEach((d,i)=>line(SC,[d.label,d.types.length,fmt(d.p,0),fmt(d.mt),fmt(d.kg)],{zebra:i%2}));
+ line(SC,[t("rawTot"),TT.n,fmt(TT.p,0),fmt(TT.mt),fmt(TT.kg)],{fill:"#dce6f7",bold:1});y+=36;
+ for(const d of G){if(y+56+50+RH*3>H-110){finish();newPage()}
+  depoHead(d,false);thead(DC);let z=0;
+  const room=()=>{if(y+RH>H-110){finish();newPage();depoHead(d,true);thead(DC)}};
+  for(const ty of d.types){for(let i=0;i<ty.L.length;i++){const r=ty.L[i];room();line(DC,[i?ty.code:depoNm(ty),fmt(r.len/1000,3),fmt(r.p,0),fmt(r.mt),r.w?fmt(r.pk,3):"—",r.w?fmt(r.kg):"—"],{zebra:z++%2})}
+   if(ty.L.length>1){room();line(DC,[t("total")+" "+ty.code,"",fmt(ty.p,0),fmt(ty.mt),"",fmt(ty.kg)],{fill:"#f0f3f8",bold:1})}}
+  room();line(DC,[t("total")+" · "+d.label,"",fmt(d.p,0),fmt(d.mt),"",fmt(d.kg)],{fill:"#dce6f7",bold:1});y+=36}
+ finish();return pages}
+$("dP").onclick=async e=>{const b=e.currentTarget,rows=depoRows();if(!rows.length)return flash(t("noEx"),1);
+ busy(b,1);try{await saveFile("kg_by_depo_"+dayOf(now())+".pdf",makePdf(depoPages(depoGroups(rows))))}catch(err){console.error(err);flash(t("exFail"),1)}busy(b,0)};
+
 // ---------- properties: materials ----------
 let mEdit=null;
 function clearMat(){mEdit=null;["mCode","mName","mW"].forEach(i=>$(i).value="");P2.set("")}
@@ -975,6 +1045,45 @@ function applyLang(){const h=document.documentElement;h.lang=lang;h.dir=lang==="
  drawLen();setFormTitles();rowLabels();mTitles();drawUHalls([...$("uHalls").querySelectorAll("input:checked")].map(x=>x.value).concat($("uHalls").children.length?[]:HALLS));
  if(me)enterApp();else showLogin();updStatus()}
 
+// ---------- backup & restore (admin) ----------
+// Restore writes the records back in small batches and uploads each batch straight away (bulk upsert),
+// so the phone memory never fills up with photos and a big restore does not take forever.
+async function flushAll(){if(!db||!navigator.onLine)return;
+ for(let i=0;syncing&&i<240;i++)await new Promise(r=>setTimeout(r,250));
+ if(syncing)return;syncing=true;
+ try{for(const s of Object.values(S)){if(!s.col||!s.col.setMany)continue;const idx=new Map(s.a.map(r=>[r.id,r])),q=s.a.filter(r=>r.dirty);
+   while(q.length){const batch=[];let sz=0;while(q.length&&batch.length<60&&sz<4e5){const{dirty,...d}=q.shift();batch.push(d);sz+=JSON.stringify(d).length}
+    await s.col.setMany(batch);batch.forEach(d=>{const c=idx.get(d.id);if(c&&c.upd===d.upd)delete c.dirty})}
+   s.save()}}catch(e){window.__sbErr=(e&&(e.message||e.details))||String(e)}
+ syncing=false;updStatus()}
+async function doBackup(){if(!isAdm())return;
+ if(db&&!remote&&!(await ask(t("bkOff"),t("bkGo"))))return;
+ const b=$("bkDl");busy(b,1);
+ try{const data={};let n=0;for(const k of Object.keys(S)){data[k]=S[k].a.map(r=>{const{dirty,...x}=r;return x});n+=data[k].length}
+  const d=new Date(),p=v=>String(v).padStart(2,"0");
+  await saveFile(`warehouse_backup_${dayOf(now())}_${p(d.getHours())}${p(d.getMinutes())}.json`,new Blob([JSON.stringify({app:"alko-warehouse",v:1,time:now(),by:me?me.name:"",data})],{type:"application/json"}));
+  flash(t("bkDone",n))}catch(e){console.error(e);flash(t("exFail"),1)}busy(b,0)}
+async function doRestore(f){if(!isAdm())return;
+ let j=null;try{j=JSON.parse(await f.text())}catch(e){}
+ const src=j&&j.app==="alko-warehouse"&&j.data&&typeof j.data==="object"?j.data:null;
+ const keys=src?Object.keys(S).filter(k=>Array.isArray(src[k])):[];
+ const list=k=>src[k].filter(r=>r&&typeof r==="object"&&r.id);
+ const total=keys.reduce((n,k)=>n+list(k).length,0);
+ if(!total)return flash(t("bkBad"),1);
+ if(!(await ask(t("bkAsk",dt(j.time),total),t("bkYes"))))return;
+ const b=$("bkUp");busy(b,1);let done=0,ok=true;
+ const prog=()=>{b.textContent=t("bkWork")+" "+done+"/"+total};prog();
+ try{for(const k of keys){const st=S[k];let buf=[],sz=0;
+   const put=async()=>{if(!buf.length)return true;if(!st.putMany(buf))return false;done+=buf.length;buf=[];sz=0;prog();await flushAll();return true};
+   for(const r of list(k)){const{dirty,...x}=r;buf.push(x);sz+=JSON.stringify(x).length;if(sz>6e5&&!(await put())){ok=false;break}}
+   if(ok&&!(await put()))ok=false;if(!ok)break}
+ }catch(e){console.error(e);ok=false}
+ [S.counts,S.log].forEach(s=>{s.a.sort((p,q)=>(q.time||"")>(p.time||"")?1:-1);s.save()});
+ buildCat();colorsDL();fillFilters();busy(b,0);if(me)afterUsers();
+ ok?flash(t("bkOk",done)):flash(t("bkFull",done,total),1);push()}
+$("bkDl").onclick=doBackup;$("bkUp").onclick=()=>$("bkF").click();
+$("bkF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)await doRestore(f)};
+
 // ---------- shared sync ----------
 // ---------- Supabase adapter (same interface the app already uses) ----------
 const SUPABASE_URL="https://pqowqpwsvglqcpaegfes.supabase.co";
@@ -984,6 +1093,7 @@ function makeDb(){
  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  return{collection:n=>({
   doc:id=>({set:async d=>{const{error}=await sb.from("records").upsert({collection:n,id,data:d,upd:d.upd||0});if(error)throw error}}),
+  setMany:async arr=>{const{error}=await sb.from("records").upsert(arr.map(d=>({collection:n,id:d.id,data:d,upd:d.upd||0})));if(error)throw error},
   onSnapshot:(ok,bad)=>{
    let since=0,busy=false;
    const load=async()=>{if(busy)return;busy=true;
@@ -1027,5 +1137,5 @@ const _render0=render;render=function(){_render0();if(hall==="RAW")rawRecs()};
 
 const _repRows0=repRows;repRows=function(){const r=_repRows0();prepSort(r);return r};
 $("xSort").onchange=()=>renderRep();
-</script><div style="position:fixed;bottom:4px;left:6px;font-size:10px;color:#8a97a8;pointer-events:none;z-index:5">v2026-12-13 · SCRAP · no-surface</div>
+</script><div style="position:fixed;bottom:4px;left:6px;font-size:10px;color:#8a97a8;pointer-events:none;z-index:5">v2027-01-01 · Depo report · Backup</div>
 </body></html>
